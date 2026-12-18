@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인스타 · 스레드 1초 줄바꿈 &amp; 후킹 생성기</title>
+<style>
+  :root {
+    --bg: #0c0e13; --card: #151821; --card-2: #1c202c; --gold: #e5c158;
+    --gold-soft: rgba(229, 193, 88, 0.14); --border: rgba(229, 193, 88, 0.22);
+    --border-soft: rgba(255, 255, 255, 0.09); --text: #f3f4f6; --sub: #a1a7b3; --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif; font-size:15px; line-height:1.55; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 16px 48px; }
+  .header { text-align:center; margin-bottom:16px; }
+  .tag { display:inline-block; padding:5px 12px; border-radius:999px; background:var(--gold-soft); border:1px solid var(--border); color:var(--gold); font-size:12px; font-weight:700; margin-bottom:8px; }
+  h1 { font-size:22px; font-weight:800; margin:0 0 4px; }
+  .lead { font-size:13px; color:var(--sub); margin:0; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; }
+  .meta-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px; color:var(--sub); }
+  .count-pill { color:var(--gold); font-weight:700; }
+  textarea { width:100%; min-height:170px; border-radius:12px; border:1px solid var(--border-soft); background:var(--bg); color:var(--text); padding:12px; font-family:inherit; font-size:15px; line-height:1.6; resize:vertical; }
+  .btn-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .btn-gold { min-height:46px; border:none; border-radius:12px; background:linear-gradient(135deg,#f0cf6b 0%,#c99d2c 100%); color:#111318; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+  .btn-ghost { min-height:46px; border-radius:12px; border:1px solid var(--border-soft); background:var(--card-2); color:var(--text); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .out-note { font-size:12px; color:var(--green); margin-top:8px; min-height:16px; text-align:center; }
+  .sec-title { font-size:14px; font-weight:700; color:var(--gold); margin:0 0 10px; }
+  .chip-wrap { display:flex; flex-direction:column; gap:8px; }
+  .hook-chip { text-align:left; min-height:44px; padding:10px 12px; border-radius:12px; border:1px solid var(--border-soft); background:var(--card-2); color:var(--text); font-family:inherit; font-size:13px; cursor:pointer; }
+  .tag-grid { display:flex; flex-wrap:wrap; gap:8px; }
+  .tag-btn { min-height:38px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:var(--gold-soft); color:var(--gold); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+  .promo-link { display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:14px; background:var(--card-2); border:1px solid var(--border); color:var(--gold); text-decoration:none; font-size:14px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="tag">SNS 크리에이터 무료 툴</div>
+    <h1>인스타 · 스레드 1초 줄바꿈</h1>
+    <p class="lead">엔터 그대로 줄바꿈 유지 · 글자수 체크 · 첫 줄 후킹 삽입</p>
+  </header>
+
+  <section class="box">
+    <div class="meta-bar">
+      <span>본문 입력 (인스타·스레드 공용)</span>
+      <span class="count-pill" id="charCount">0자 (스레드 500자 한도)</span>
+    </div>
+    <textarea id="rawInput" placeholder="여기에 글을 쓰거나 붙여넣으세요.&#10;&#10;빈 줄도 그대로 살아있는 인스타 공백으로 1초 만에 변환·복사됩니다!"></textarea>
+    <div class="btn-row">
+      <button type="button" class="btn-gold" id="convertBtn">줄바꿈 변환 &amp; 바로 복사</button>
+      <button type="button" class="btn-ghost" id="clearBtn">초기화</button>
+    </div>
+    <div class="out-note" id="outNote"></div>
+  </section>
+
+  <section class="box">
+    <h2 class="sec-title">클릭 한 번으로 첫 줄 후킹 넣기</h2>
+    <div class="chip-wrap" id="hookList"></div>
+  </section>
+
+  <section class="box">
+    <h2 class="sec-title">인기 해시태그 묶음 추가</h2>
+    <div class="tag-grid" id="tagList"></div>
+  </section>
+
+  <a class="promo-link" href="https://gyeolunse.com">🔮 2027 내 대박 날짜 · 결(GYEOL) 사주 바로 확인하기</a>
+</div>
+
+<script>
+  const inputEl = document.getElementById('rawInput');
+  const countEl = document.getElementById('charCount');
+  const outNote = document.getElementById('outNote');
+
+  function updateCount() {
+    countEl.textContent = `${inputEl.value.length}자 (스레드 500자 / 인스타 2,200자)`;
+  }
+  inputEl.addEventListener('input', updateCount);
+
+  document.getElementById('convertBtn').addEventListener('click', async () => {
+    const converted = inputEl.value.split('\n').map(l => (l.trim() === '' ? '\u2800' : l.replace(/\s+$/, ''))).join('\n');
+    try { await navigator.clipboard.writeText(converted); } catch (e) {}
+    outNote.textContent = '변환 및 복사 완료! 인스타에 그대로 붙여넣으세요.';
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    inputEl.value = ''; outNote.textContent = ''; updateCount();
+  });
+
+  const hooks = [
+    '솔직히 이거 모르고 시작하면 돈만 날립니다.',
+    '8년 동안 현장에서 보면서 깨달은 딱 한 가지 기준:',
+    '요즘 다들 이거 놓치고 있는데, 지금 바로 확인해 보세요.',
+    '남들 다 따라 할 때, 진짜 돈 버는 사람들은 반대로 합니다.',
+    '딱 3줄만 읽고 오늘 바로 적용해 보세요.'
+  ];
+  hooks.forEach(h => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hook-chip'; b.textContent = `+ ${h}`;
+    b.addEventListener('click', () => { inputEl.value = `${h}\n\n${inputEl.value}`; updateCount(); });
+    document.getElementById('hookList').appendChild(b);
+  });
+
+  const tagSets = [
+    { label: '경제·투자', tags: '#재테크 #경제공부 #투자공부 #사업가 #인사이트' },
+    { label: '부업·수익화', tags: '#부업 #직장인부업 #온라인수익 #1인기업 #마케팅' },
+    { label: '사주·운세', tags: '#2027운세 #사주 #신년운세 #삼재 #대운' }
+  ];
+  tagSets.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tag-btn'; b.textContent = `+ ${t.label}`;
+    b.addEventListener('click', () => { inputEl.value = `${inputEl.value.trim()}\n\n${t.tags}`; updateCount(); });
+    document.getElementById('tagList').appendChild(b);
+  });
+</script>
+</body>
+</html>
