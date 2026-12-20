@@ -40,9 +40,15 @@
   .item-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .num { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--honey-soft); color: #b97b05; font-size: 13px; font-weight: 800; }
   .ep { font-size: 12px; font-weight: 700; color: var(--sub); background: #f5f1e8; border-radius: 999px; padding: 4px 10px; }
+  .item-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .thumb { flex: 0 0 88px; width: 88px; height: 88px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border); background: #f5f1e8; }
+  .item-info { flex: 1; min-width: 0; }
   .item h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
   .item p { margin: 0 0 14px; font-size: 14px; color: var(--sub); }
   .item p.price { margin: -6px 0 12px; font-size: 15px; font-weight: 800; color: #b97b05; }
+  .item-info h2 { margin: 0 0 4px; font-size: 17.5px; line-height: 1.35; }
+  .item-info p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+  .item-info p.price { margin: 6px 0 0; font-size: 14.5px; }
   .cta { display: block; text-align: center; text-decoration: none; background: linear-gradient(180deg, #ffc94a 0%, #f2ab1c 100%); color: #3a2a00; font-size: 16px; font-weight: 800; padding: 14px 16px; border-radius: 14px; box-shadow: 0 4px 12px rgba(233, 168, 28, 0.32); }
   .cta:active { transform: translateY(1px); }
 
@@ -75,7 +81,7 @@
   </a>
 
   <!--
-    ▶ 꿀템 추가 방법 (2~5편)
+    ▶ 꿀템 추가 방법 (5편 이후)
     아래 .list 안에 <article class="item">…</article> 한 덩어리를 복사해서 번호·제목·설명·링크만 바꿔 넣으면 됩니다.
   -->
   <main class="list">
@@ -86,8 +92,13 @@
         <span class="num">#1</span>
         <span class="ep">1편</span>
       </div>
-      <h2>접이식 패브릭 3단 서랍장</h2>
-      <p>옷 정리 끝내는 접이식 3단 서랍장. 영상에서 소개한 그 제품이에요.</p>
+      <div class="item-head">
+        <img class="thumb" src="./ep1.jpg" alt="접이식 패브릭 3단 서랍장" loading="lazy">
+        <div class="item-info">
+          <h2>접이식 패브릭 3단 서랍장</h2>
+          <p>옷 정리 끝내는 접이식 3단 서랍장. 영상에서 소개한 그 제품이에요.</p>
+        </div>
+      </div>
       <a class="cta" href="https://link.coupang.com/a/jAY2zaHhFk" target="_blank" rel="sponsored nofollow noopener">최저가 · 쿠팡에서 바로 보기 →</a>
     </article>
 
@@ -97,13 +108,52 @@
         <span class="num">#2</span>
         <span class="ep">2편</span>
       </div>
-      <h2>세탁기 건조기 이동 받침대</h2>
-      <p>세탁기 뒤 청소가 쉬워지는 이동 받침대. 360° 회전 무소음 캐스터 + 이중 안전 잠금 장치, 크기·높이 조절(소형 40~60cm · 대형 43~65cm).</p>
-      <p class="price">28,400원~ · 무료배송</p>
+      <div class="item-head">
+        <img class="thumb" src="./ep2.jpg" alt="세탁기 건조기 이동 받침대" loading="lazy">
+        <div class="item-info">
+          <h2>세탁기 건조기 이동 받침대</h2>
+          <p>세탁기 뒤 청소가 쉬워지는 이동 받침대. 360° 회전 무소음 캐스터 + 이중 안전 잠금 장치, 크기·높이 조절(소형 40~60cm · 대형 43~65cm).</p>
+          <p class="price">28,400원~ · 무료배송</p>
+        </div>
+      </div>
       <a class="cta" href="https://link.coupang.com/a/jBOsX178Me" target="_blank" rel="sponsored nofollow noopener">최저가 · 쿠팡에서 바로 보기 →</a>
     </article>
 
-    <!-- ▼ 3편부터는 여기에 이어서 추가 -->
+    <!-- #3 -->
+    <article class="item">
+      <div class="item-top">
+        <span class="num">#3</span>
+        <span class="ep">3편</span>
+      </div>
+      <div class="item-head">
+        <img class="thumb" src="./ep3.jpg" alt="스텐 대형 X자형 접이식 빨래 건조대" loading="lazy">
+        <div class="item-info">
+          <h2>스텐 대형 X자형 접이식 빨래 건조대</h2>
+          <p>360° 회전 빨래 건조대. 양말 집게 24pcs · 2·3층 걸이 16pcs씩 · 높이 178cm · 접이식 보관.</p>
+          <p class="price">28,900원 · 무료배송</p>
+        </div>
+      </div>
+      <a class="cta" href="https://link.coupang.com/a/jCYLABz5vE" target="_blank" rel="sponsored nofollow noopener">최저가 · 쿠팡에서 바로 보기 →</a>
+    </article>
+
+    <!-- #4 -->
+    <article class="item">
+      <div class="item-top">
+        <span class="num">#4</span>
+        <span class="ep">4편</span>
+      </div>
+      <div class="item-head">
+        <img class="thumb" src="./ep4.jpg" alt="패브릭 접이식 수납 스툴" loading="lazy">
+        <div class="item-info">
+          <h2>패브릭 접이식 수납 스툴</h2>
+          <p>뚜껑 열면 수납함, 닫으면 화장대 의자. 폭신한 쿠션 · 소파 앞 발받침대 겸용 · 안 쓸 땐 접어서 보관. 1호 35×35×37 · 2호 38×25.5×25.5 · 3호 47×28×30cm.</p>
+          <p class="price">21,750원~ · 무료배송</p>
+        </div>
+      </div>
+      <a class="cta" href="https://link.coupang.com/a/jCYNAVU6zk" target="_blank" rel="sponsored nofollow noopener">최저가 · 쿠팡에서 바로 보기 →</a>
+    </article>
+
+    <!-- ▼ 5편부터는 여기에 이어서 추가 -->
 
   </main>
 
