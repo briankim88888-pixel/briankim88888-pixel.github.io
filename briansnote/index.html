@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BRIAN'S NOTE · 전체 채널 &amp; 최저가레이더</title>
+<meta name="description" content="8년 차 VC 브라이언의 시선. 최저가레이더 실시간 쿠팡 핫딜, BRIAN'S NOTE 공식 블로그, 살림꿀템실험실, 크몽 전자책, 글로벌 디지털 샵까지 한눈에.">
+<meta property="og:title" content="BRIAN'S NOTE · 전체 채널 &amp; 최저가레이더">
+<meta property="og:description" content="돈이 되는 정보, 기회가 되는 인사이트. 브라이언의 모든 채널을 한눈에.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://briankim88888-pixel.github.io/briansnote/">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0C'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23C9A227'%3EBN%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --bg-soft: #111113;
+    --card: #141416;
+    --card-hi: #1a1a1d;
+    --gold: #C9A227;
+    --gold-hi: #E7C55A;
+    --gold-soft: rgba(201, 162, 39, 0.12);
+    --gold-line: rgba(201, 162, 39, 0.30);
+    --ink: #F5F1E6;
+    --sub: #A6A29A;
+    --mute: #77736B;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 15px; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+  body { background:
+      radial-gradient(120% 55% at 50% 0%, rgba(201, 162, 39, 0.16) 0%, rgba(201, 162, 39, 0) 60%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 40px 18px 44px; }
+
+  /* ── 헤더 ── */
+  .header { text-align: center; margin-bottom: 26px; }
+  .bn-badge { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 24px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #1d1b14 0%, #0d0d0e 70%);
+    border: 1px solid var(--gold-line);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.06), 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(231, 197, 90, 0.22);
+    font-family: 'Times New Roman', Georgia, 'Nanum Myeongjo', serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em;
+    background-clip: padding-box;
+  }
+  .bn-badge span { background: linear-gradient(180deg, #F6DC8A 0%, #C9A227 55%, #9C7A17 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wordmark { margin: 0 0 6px; font-family: 'Times New Roman', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: 0.28em; color: var(--gold-hi); padding-left: 0.28em; }
+  .tagline { margin: 0 0 4px; font-family: 'Nanum Myeongjo', 'AppleMyungjo', Georgia, serif; font-size: 16.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .subline { margin: 0; font-size: 12.5px; color: var(--sub); letter-spacing: 0.01em; }
+  .rule { display: flex; align-items: center; gap: 12px; margin: 20px 4px 22px; color: var(--gold); }
+  .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,162,39,0), rgba(201,162,39,0.45), rgba(201,162,39,0)); }
+  .rule span { font-family: Georgia, serif; font-size: 11px; letter-spacing: 0.32em; color: var(--gold); opacity: 0.9; }
+
+  /* ── 링크 카드 ── */
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .card { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; position: relative;
+    background: linear-gradient(180deg, var(--card-hi) 0%, var(--card) 100%);
+    border: 1px solid var(--gold-line); border-radius: 18px; padding: 16px 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  .card:active { transform: scale(0.985); border-color: var(--gold); }
+  .ic { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 21px;
+    background: var(--gold-soft); border: 1px solid rgba(201, 162, 39, 0.22); }
+  .tx { flex: 1; min-width: 0; }
+  .tx h2 { margin: 0 0 2px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tx p { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.45; }
+  .tx .url { display: block; margin-top: 3px; font-size: 11.5px; color: var(--mute); letter-spacing: 0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .arrow { flex: 0 0 auto; color: var(--gold); font-size: 17px; font-weight: 700; opacity: 0.9; }
+
+  /* 대표 강조 카드: 최저가레이더 */
+  .card.featured { border: 1px solid rgba(231, 197, 90, 0.65);
+    background: linear-gradient(135deg, #241d0b 0%, #17140d 55%, #101011 100%);
+    box-shadow: 0 10px 26px rgba(201, 162, 39, 0.20), inset 0 1px 0 rgba(255, 230, 150, 0.18);
+    padding: 18px 16px 18px;
+  }
+  .card.featured .ic { background: linear-gradient(160deg, #E7C55A 0%, #C9A227 100%); border-color: #E7C55A; font-size: 23px; box-shadow: 0 4px 12px rgba(201,162,39,0.35); }
+  .card.featured .tx h2 { color: #F8E7AE; font-size: 17px; }
+  .card.featured .tx p { color: #CFC6AE; }
+  .card.featured .arrow { color: #F8E7AE; }
+  .live { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(231, 197, 90, 0.18); border: 1px solid rgba(231, 197, 90, 0.45); color: #F6DC8A; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; }
+  .live i { width: 6px; height: 6px; border-radius: 50%; background: #F6DC8A; display: inline-block; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* 글로벌 샵 (두 버튼) */
+  .shop { background: linear-gradient(180deg, var(--card-hi) 0%, var(--card) 100%); border: 1px solid var(--gold-line); border-radius: 18px; padding: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03); }
+  .shop-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .shop-head .ic { flex: 0 0 40px; width: 40px; height: 40px; font-size: 19px; border-radius: 12px; }
+  .shop-head h2 { margin: 0 0 2px; font-size: 16px; font-weight: 800; }
+  .shop-head p { margin: 0; font-size: 12.5px; color: var(--sub); }
+  .shop-btns { display: flex; gap: 10px; }
+  .shop-btns a { flex: 1; text-align: center; text-decoration: none; padding: 11px 8px; border-radius: 12px; font-size: 13px; font-weight: 800; color: var(--gold-hi); background: rgba(201, 162, 39, 0.10); border: 1px solid rgba(201, 162, 39, 0.32); transition: transform .12s ease, background .12s ease; }
+  .shop-btns a small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: var(--sub); }
+  .shop-btns a:active { transform: scale(0.98); background: rgba(201, 162, 39, 0.18); }
+
+  /* 하단 관련 사업 섹션 */
+  .section-label { margin: 30px 4px 12px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--mute); }
+  .section-label::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08); }
+  .list.related .card { background: #101012; border-color: rgba(255, 255, 255, 0.09); box-shadow: none; padding: 13px 14px; gap: 12px; border-radius: 16px; }
+  .list.related .ic { flex: 0 0 38px; width: 38px; height: 38px; font-size: 18px; border-radius: 11px; background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.08); }
+  .list.related .tx h2 { font-size: 14.5px; color: #DAD5C8; font-weight: 700; }
+  .list.related .tx p { font-size: 12px; color: var(--mute); }
+  .list.related .arrow { font-size: 14px; opacity: 0.55; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; background: rgba(255, 255, 255, 0.07); color: #B7B2A6; border: 1px solid rgba(255, 255, 255, 0.10); }
+
+  /* 푸터 */
+  .footer { margin-top: 32px; text-align: center; color: var(--mute); font-size: 11.5px; line-height: 1.7; }
+  .footer .bn { font-family: Georgia, serif; color: var(--gold); letter-spacing: 0.22em; font-size: 11px; }
+  .footer a { color: var(--sub); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <div class="bn-badge" aria-hidden="true"><span>BN</span></div>
+    <h1 class="wordmark">BRIAN'S NOTE</h1>
+    <p class="tagline">세상을 읽는 브라이언의 시선</p>
+    <p class="subline">8년 차 VC · 비즈니스 · 투자 · 머니 인사이트</p>
+  </header>
+
+  <div class="rule"><span>ALL CHANNELS</span></div>
+
+  <main class="list">
+
+    <!-- 1. 최저가레이더 (강조) -->
+    <a class="card featured" href="https://t.me/PriceRadarKR" target="_blank" rel="noopener">
+      <div class="ic">🔥</div>
+      <div class="tx">
+        <h2>최저가레이더 <span class="live"><i></i>TELEGRAM</span></h2>
+        <p>실시간 쿠팡 핫딜 · 초특가 알림 채널</p>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- 2. 네이버 블로그 -->
+    <a class="card" href="https://blog.naver.com/fallloves" target="_blank" rel="noopener">
+      <div class="ic">✍️</div>
+      <div class="tx">
+        <h2>BRIAN'S NOTE 공식 네이버 블로그</h2>
+        <p>돈이 되는 제도·지원금, 경제·VC 시선을 매일</p>
+        <span class="url">blog.naver.com/fallloves</span>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- 3. 살림꿀템실험실 -->
+    <a class="card" href="https://briankim88888-pixel.github.io/salim/" target="_blank" rel="noopener">
+      <div class="ic">🛒</div>
+      <div class="tx">
+        <h2>살림꿀템실험실</h2>
+        <p>영상 속 꿀템 모음 · 검증템 최저가 바로 보기</p>
+        <span class="url">briankim88888-pixel.github.io/salim</span>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- 4. 크몽 -->
+    <a class="card" href="https://kmong.com/gig/925005" target="_blank" rel="noopener">
+      <div class="ic">📘</div>
+      <div class="tx">
+        <h2>크몽 전자책 &amp; 템플릿</h2>
+        <p>8년 차 VC의 투자·사업·재무 실전 노하우</p>
+        <span class="url">kmong.com/gig/925005</span>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- 5. 글로벌 디지털 샵 -->
+    <div class="shop">
+      <div class="shop-head">
+        <div class="ic">🌍</div>
+        <div>
+          <h2>글로벌 디지털 샵</h2>
+          <p>영문 전자책 · 템플릿 (Etsy / Gumroad)</p>
+        </div>
+      </div>
+      <div class="shop-btns">
+        <a href="https://www.etsy.com/shop/BriansNoteStudio" target="_blank" rel="noopener">Etsy Shop →<small>BriansNoteStudio</small></a>
+        <a href="https://briankim40.gumroad.com" target="_blank" rel="noopener">Gumroad →<small>briankim40.gumroad.com</small></a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 관련 사업 -->
+  <div class="section-label">RELATED PROJECTS · 관련 프로젝트</div>
+  <div class="list related">
+
+    <a class="card" href="https://www.solarvalue.co.kr" target="_blank" rel="noopener">
+      <div class="ic">☀️</div>
+      <div class="tx">
+        <h2>솔라밸류 <span class="pill">관련 사업</span></h2>
+        <p>공장·축사 지붕 태양광 설치 사전검토</p>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="https://gyeolunse.com" target="_blank" rel="noopener">
+      <div class="ic">🔮</div>
+      <div class="tx">
+        <h2>결(GYEOL) 사주 <span class="pill">오픈 준비 중 · 무료 체험</span></h2>
+        <p>KASI 정본 만세력 기반 정밀 재물·운명 사주 백서</p>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+  </div>
+
+  <footer class="footer">
+    <div class="bn">BRIAN'S NOTE</div>
+    <div>© 2026 BRIAN'S NOTE · All rights reserved.</div>
+  </footer>
+
+</div>
+</body>
+</html>
