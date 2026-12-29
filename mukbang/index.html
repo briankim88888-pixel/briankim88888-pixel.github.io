@@ -88,6 +88,22 @@
   .sister-title{display:block; margin:0 0 4px; font-size:17px; font-weight:900; letter-spacing:-.2px; color:var(--text);}
   .sister-sub{display:block; margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.5;}
   .sister-btn{display:block; text-align:center; background:var(--mint); color:#04231c; font-size:15px; font-weight:900; padding:12px 14px; border-radius:12px;}
+
+  /* 최저가레이더 텔레그램 핫딜 배너 */
+  .radar{display:block; margin:22px 0 0; padding:18px 16px 16px; border-radius:18px; text-decoration:none; text-align:center; overflow:hidden;
+    background:radial-gradient(circle at 50% 0%,rgba(61,242,200,.22) 0%,rgba(61,242,200,0) 62%),linear-gradient(135deg,#102028 0%,#0b151b 100%);
+    border:1px solid rgba(61,242,200,.55); box-shadow:0 0 22px rgba(61,242,200,.16);}
+  .radar:active{filter:brightness(1.1)}
+  .radar + .sister{margin-top:14px}
+  .radar-tag{display:inline-flex; align-items:center; gap:6px; margin-bottom:8px; padding:3px 10px; border-radius:999px; background:rgba(61,242,200,.16); color:var(--mint); font-size:11px; font-weight:800; letter-spacing:.2px;}
+  .radar-tag i{width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 8px var(--mint); animation:radarPulse 1.6s ease-in-out infinite;}
+  @keyframes radarPulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.35; transform:scale(.7)}}
+  @media (prefers-reduced-motion:reduce){.radar-tag i{animation:none}}
+  .radar-title{display:block; margin:0 0 4px; font-size:17px; font-weight:900; letter-spacing:-.2px; color:var(--text);}
+  .radar-title b{color:var(--mint); font-weight:900; text-shadow:0 0 12px rgba(61,242,200,.45);}
+  .radar-sub{display:block; margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.5;}
+  .radar-sub b{color:var(--yellow); font-weight:800;}
+  .radar-btn{display:block; text-align:center; background:linear-gradient(180deg,#5ff9d6 0%,#2bd9b2 100%); color:#04231c; font-size:15px; font-weight:900; padding:12px 14px; border-radius:12px; box-shadow:0 4px 14px rgba(61,242,200,.28);}
 </style>
 </head>
 <body>
@@ -169,6 +185,14 @@
   </main>
 
   <div class="empty" id="empty">찾는 번호가 없어요. 01 · 02 · 03 또는 이름으로 검색해 보세요.</div>
+
+  <!-- 최저가레이더 텔레그램 핫딜 채널 -->
+  <a class="radar" href="https://t.me/PriceRadarKR" target="_blank" rel="noopener">
+    <span class="radar-tag"><i></i>실시간 핫딜 알림</span>
+    <span class="radar-title">⚡ 매일 아침 <b>최저가레이더</b> 텔레그램</span>
+    <span class="radar-sub">쿠팡 골드박스 <b>40%↑</b> 특가·식품 할인 매일 <b>09:00</b> 바로 알림</span>
+    <span class="radar-btn">텔레그램 채널 입장 →</span>
+  </a>
 
   <!-- 자매채널 살림꿀템실험실 -->
   <a class="sister" href="https://briankim88888-pixel.github.io/salim/" target="_blank" rel="noopener">
