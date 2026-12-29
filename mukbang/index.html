@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>먹방꿀템실험실 | 오늘의 간식 TOP3</title>
+<meta name="description" content="영상에 나온 쿠팡 간식 TOP3를 번호(01·02·03) 그대로 바로 확인하세요. 가격은 2026-12-29 확인 기준, 변동될 수 있어요.">
+<meta property="og:title" content="먹방꿀템실험실 | 오늘의 간식 TOP3">
+<meta property="og:description" content="영상 속 번호 그대로 — 쿠팡 간식 01·02·03 바로가기">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://briankim88888-pixel.github.io/mukbang/">
+<meta property="og:image" content="https://briankim88888-pixel.github.io/mukbang/img/item1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#0b1014; --card:#141c22; --line:#22303a; --text:#f4f7f8; --muted:#9fb0ba;
+    --mint:#3df2c8; --yellow:#ffe838; --pink:#ff5d7a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;}
+  .wrap{max-width:430px; margin:0 auto; padding:22px 16px 40px;}
+  header .brand{display:flex; align-items:center; gap:8px;}
+  header .dot{width:10px; height:10px; border-radius:50%; background:var(--mint); box-shadow:0 0 10px var(--mint);}
+  header .name{font-size:17px; font-weight:800; letter-spacing:-.2px;}
+  header .handle{font-size:12px; color:var(--muted); margin-top:2px;}
+  header h1{font-size:30px; line-height:1.15; margin:14px 0 4px; font-weight:900; letter-spacing:-1px;}
+  header h1 em{font-style:normal; color:var(--mint);}
+  header .sub{font-size:13.5px; color:var(--muted); margin:0 0 16px;}
+
+  .search{display:flex; align-items:center; background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:0 12px; gap:8px;}
+  .search input{flex:1; height:46px; background:transparent; border:0; outline:0; color:var(--text);
+    font-size:15.5px;}
+  .search input::placeholder{color:#6f818c;}
+  .search svg{flex:none; opacity:.75}
+
+  .chips{display:flex; gap:8px; margin:12px 0 4px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none; border:1px solid var(--line); background:var(--card); color:var(--muted);
+    border-radius:999px; padding:8px 14px; font-size:13.5px; font-weight:700; cursor:pointer;}
+  .chip.active{background:var(--mint); border-color:var(--mint); color:#04231c;}
+
+  .quick{display:flex; gap:8px; margin:12px 0 14px;}
+  .quick a{flex:1; text-align:center; text-decoration:none; color:var(--text); font-weight:900;
+    font-size:15px; padding:9px 0; border-radius:10px; background:#101920; border:1px solid var(--line);}
+  .quick a span{color:var(--mint);}
+  .quick a:active{background:#1a2a33}
+
+  .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:18px;
+    overflow:hidden; margin-bottom:14px;}
+  .card[hidden]{display:none}
+  .card .hero{position:relative; background:#e9e6df;}
+  .card .hero img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover;}
+  .num{position:absolute; top:10px; left:10px; z-index:2; display:flex; align-items:center; gap:6px;
+    background:var(--mint); color:#04231c; font-weight:900; font-size:19px; padding:5px 12px;
+    border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.35);}
+  .num small{font-size:11px; font-weight:800; letter-spacing:.2px;}
+  .badge{position:absolute; top:10px; right:10px; z-index:2; background:rgba(6,12,16,.82);
+    color:#fff; font-size:11.5px; font-weight:800; padding:6px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.18)}
+  .badge b{color:var(--yellow)}
+  .body{padding:14px 14px 16px;}
+  .body h2{font-size:17.5px; line-height:1.3; margin:0 0 8px; font-weight:900; letter-spacing:-.4px;}
+  .price{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap;}
+  .price .sale{font-size:24px; font-weight:900; color:var(--yellow); letter-spacing:-.5px;}
+  .price .disc{font-size:14px; font-weight:900; color:var(--pink);}
+  .price .orig{font-size:13px; color:var(--muted); text-decoration:line-through;}
+  .meta{font-size:13px; color:var(--muted); margin:8px 0 12px; line-height:1.45;}
+  .meta b{color:#d7e3e9; font-weight:700;}
+  .buy{display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none;
+    background:var(--mint); color:#04231c; font-weight:900; font-size:15.5px; padding:13px 0;
+    border-radius:12px;}
+  .buy:active{filter:brightness(.94)}
+  .tip{font-size:12px; color:#8fa3ad; margin-top:8px; text-align:center;}
+
+  footer{margin-top:22px; font-size:11.5px; color:#7d8f99; line-height:1.55;}
+  footer .notice{color:#cbd7dd; font-size:12px; margin:0 0 6px;}
+  footer p{margin:0 0 4px;}
+  footer a{color:#9fb0ba;}
+  .empty{display:none; text-align:center; color:var(--muted); padding:28px 0 8px; font-size:14px;}
+  .empty.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span><span class="name">먹방꿀템실험실</span></div>
+    <div class="handle">@mukbang_ggultem_lab</div>
+    <h1>오늘의 <em>간식</em> TOP3</h1>
+    <p class="sub">새벽에 뜯게 되는 쿠팡 간식만 골라봤어요 · 영상 속 번호 그대로</p>
+  </header>
+
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb0ba" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="q" type="search" inputmode="search" placeholder="번호(01)나 이름으로 찾기 — 치킨, 만두, 몽쉘" autocomplete="off">
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip active" data-cat="전체">전체</button>
+    <button class="chip" data-cat="쿠팡">쿠팡</button>
+    <button class="chip" data-cat="냉동">냉동</button>
+    <button class="chip" data-cat="야식">야식</button>
+    <button class="chip" data-cat="디저트">디저트</button>
+  </div>
+
+  <nav class="quick" aria-label="번호 바로가기">
+    <a href="#item01"><span>01</span> 치킨</a>
+    <a href="#item02"><span>02</span> 만두</a>
+    <a href="#item03"><span>03</span> 몽쉘</a>
+  </nav>
+
+  <main id="list">
+    <article class="card" id="item01" data-no="01" data-cats="쿠팡,냉동,야식"
+             data-key="01 하림 용가리 치킨 냉동 1kg 치킨너겟 닭고기">
+      <div class="hero">
+        <span class="num">01<small>냉동·야식</small></span>
+        <span class="badge"><b>로켓배송</b></span>
+        <img src="img/item1.jpg" alt="하림 용가리 치킨 (냉동) 1kg 실제 상품 이미지" width="1080" height="1080">
+      </div>
+      <div class="body">
+        <h2>하림 용가리 치킨 (냉동), 1kg</h2>
+        <div class="price"><span class="sale">13,250원</span><span class="disc">21% ↓</span><span class="orig">16,900원</span></div>
+        <p class="meta"><b>국내산 닭고기 100%</b> · 에어프라이어 8~10분 · 후기 6.8만 · 1kg(2,800kcal)</p>
+        <a class="buy" href="https://link.coupang.com/a/jSl5BbBFTg" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+        <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
+      </div>
+    </article>
+
+    <article class="card" id="item02" data-no="02" data-cats="쿠팡,냉동,야식"
+             data-key="02 비비고 왕교자 만두 냉동 315g 만두">
+      <div class="hero">
+        <span class="num">02<small>냉동·야식</small></span>
+        <span class="badge"><b>로켓프레시</b> 새벽배송</span>
+        <img src="img/item2.jpg" alt="비비고 왕교자 만두 (냉동) 315g 실제 상품 이미지" width="1080" height="1080">
+      </div>
+      <div class="body">
+        <h2>비비고 왕교자 만두 (냉동), 315g</h2>
+        <div class="price"><span class="sale">4,880원</span><span class="disc">38% ↓</span><span class="orig">7,980원</span></div>
+        <p class="meta"><b>찜기 7분</b>이면 쫄깃 · 후기 29.8만 · 315g(630kcal)</p>
+        <a class="buy" href="https://link.coupang.com/a/jSl7esxkg8" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+        <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
+      </div>
+    </article>
+
+    <article class="card" id="item03" data-no="03" data-cats="쿠팡,디저트"
+             data-key="03 몽쉘 생크림 케이크 카카오 408g 초코 디저트">
+      <div class="hero">
+        <span class="num">03<small>디저트</small></span>
+        <span class="badge"><b>로켓배송</b></span>
+        <img src="img/item3.jpg" alt="몽쉘 생크림 케이크 카카오 408g 실제 상품 이미지" width="1080" height="1080">
+      </div>
+      <div class="body">
+        <h2>몽쉘 생크림 케이크 카카오, 408g</h2>
+        <div class="price"><span class="sale">3,600원</span><span class="disc">31% ↓</span><span class="orig">5,200원</span></div>
+        <p class="meta"><b>카카오 14.6%</b> 생크림 케이크 · 12봉입 · 후기 4.8만</p>
+        <a class="buy" href="https://link.coupang.com/a/jSl8zEZC5A" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+        <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="empty" id="empty">찾는 번호가 없어요. 01 · 02 · 03 또는 이름으로 검색해 보세요.</div>
+
+  <footer>
+    <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>가격·할인·배송 정보는 2026-12-29 19:40 KST 확인 기준이며 실제 가격과 다를 수 있습니다. 최종 가격·옵션·재고는 쿠팡에서 확인해 주세요.</p>
+    <p>© 먹방꿀템실험실 · @mukbang_ggultem_lab · <a href="https://www.instagram.com/mukbang_ggultem_lab/" target="_blank" rel="noopener">Instagram</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var empty = document.getElementById('empty');
+  var cat = '전체';
+  function apply(){
+    var term = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = (cat === '전체') || (',' + c.dataset.cats + ',').indexOf(',' + cat + ',') >= 0;
+      var hay = (c.dataset.key + ' ' + c.dataset.no + ' ' + c.dataset.cats).toLowerCase();
+      var okQ = !term || hay.indexOf(term) >= 0;
+      var ok = okCat && okQ;
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.classList.toggle('on', shown === 0);
+  }
+  q.addEventListener('input', apply);
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      ch.classList.add('active');
+      cat = ch.dataset.cat;
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>
