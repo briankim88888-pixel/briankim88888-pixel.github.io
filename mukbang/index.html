@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>먹방꿀템실험실 | 오늘의 간식 TOP3</title>
-<meta name="description" content="영상에 나온 쿠팡 간식 TOP3를 번호 그대로 바로 확인하세요. EP01 01~03 · EP02 04~06. 가격은 2026-12-29~30 확인 기준, 변동될 수 있어요.">
+<meta name="description" content="영상에 나온 쿠팡 간식 TOP3를 편별로 모아 영상 속 01·02·03 번호 그대로 확인하세요. EP 02 출출한 밤 간식 TOP3 · EP 01 새벽 간식 TOP3. 가격은 2026-12-29~30 확인 기준, 변동될 수 있어요.">
 <meta property="og:title" content="먹방꿀템실험실 | 오늘의 간식 TOP3">
-<meta property="og:description" content="영상 속 번호 그대로 — 쿠팡 간식 01~06 바로가기">
+<meta property="og:description" content="영상 속 번호 그대로 — 편별 간식 01·02·03 바로가기">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://briankim88888-pixel.github.io/mukbang/">
 <meta property="og:image" content="https://briankim88888-pixel.github.io/mukbang/img/item1.jpg">
@@ -17,6 +17,7 @@
     --mint:#3df2c8; --yellow:#ffe838; --pink:#ff5d7a;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
   html,body{margin:0; padding:0; background:var(--bg); color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;}
   .wrap{max-width:430px; margin:0 auto; padding:22px 16px 40px;}
@@ -41,18 +42,26 @@
     border-radius:999px; padding:8px 14px; font-size:13.5px; font-weight:700; cursor:pointer;}
   .chip.active{background:var(--mint); border-color:var(--mint); color:#04231c;}
 
-  .quick{display:flex; gap:8px; margin:12px 0 14px;}
-  .quick a{flex:1; text-align:center; text-decoration:none; color:var(--text); font-weight:900;
-    font-size:15px; padding:9px 0; border-radius:10px; background:#101920; border:1px solid var(--line);}
-  .quick a span{color:var(--mint);}
+  /* 편별 탭 빠른 이동 */
+  .quick{position:sticky; top:0; z-index:20; display:flex; gap:8px;
+    margin:10px -16px 4px; padding:10px 16px 8px; background:var(--bg);}
+  .quick a{flex:1; display:flex; align-items:center; justify-content:center; gap:5px;
+    text-decoration:none; color:var(--muted); font-weight:800; font-size:13px;
+    padding:10px 0; border-radius:12px; background:#101920; border:1px solid var(--line);}
+  .quick a b{font-weight:900; color:var(--text); font-size:15px; letter-spacing:-.2px;}
+  .quick a small{font-size:11px; font-weight:800; color:var(--mint);}
   .quick a:active{background:#1a2a33}
-  .quick + .quick{margin-top:-6px;}
+  .quick a.active{background:var(--mint); border-color:var(--mint);}
+  .quick a.active b, .quick a.active small{color:#04231c;}
 
-  .sec{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; margin:22px 2px 10px;
+  .ep{scroll-margin-top:64px;}
+  .sec{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; margin:18px 2px 10px;
     font-size:13px; font-weight:800; color:var(--muted); letter-spacing:.1px;}
   .sec b{color:var(--mint); font-size:14px; font-weight:900;}
   .sec span{font-weight:600; color:#7d8f99;}
-  #list .sec:first-child{margin-top:6px;}
+  .sec .new{display:inline-block; padding:2px 8px; border-radius:999px; background:rgba(61,242,200,.16);
+    color:var(--mint); font-size:10.5px; font-weight:900; letter-spacing:.3px;}
+  #list .ep:first-child .sec{margin-top:6px;}
 
   .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:18px;
     overflow:hidden; margin-bottom:14px;}
@@ -105,7 +114,7 @@
   .radar-tag{display:inline-flex; align-items:center; gap:6px; margin-bottom:8px; padding:3px 10px; border-radius:999px; background:rgba(61,242,200,.16); color:var(--mint); font-size:11px; font-weight:800; letter-spacing:.2px;}
   .radar-tag i{width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 8px var(--mint); animation:radarPulse 1.6s ease-in-out infinite;}
   @keyframes radarPulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.35; transform:scale(.7)}}
-  @media (prefers-reduced-motion:reduce){.radar-tag i{animation:none}}
+  @media (prefers-reduced-motion:reduce){.radar-tag i{animation:none} html{scroll-behavior:auto}}
   .radar-title{display:block; margin:0 0 4px; font-size:17px; font-weight:900; letter-spacing:-.2px; color:var(--text);}
   .radar-title b{color:var(--mint); font-weight:900; text-shadow:0 0 12px rgba(61,242,200,.45);}
   .radar-sub{display:block; margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.5;}
@@ -119,12 +128,12 @@
     <div class="brand"><span class="dot"></span><span class="name">먹방꿀템실험실</span></div>
     <div class="handle">@mukbang_ggultem_lab</div>
     <h1>오늘의 <em>간식</em> TOP3</h1>
-    <p class="sub">새벽에 뜯게 되는 쿠팡 간식만 골라봤어요 · 영상 속 번호 그대로</p>
+    <p class="sub">편별로 모아봤어요 · 영상 속 번호 01·02·03 그대로</p>
   </header>
 
   <div class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb0ba" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-    <input id="q" type="search" inputmode="search" placeholder="번호(04)나 이름으로 찾기 — 핫도그, 비쵸비, 크림빵" autocomplete="off">
+    <input id="q" type="search" inputmode="search" placeholder="번호(01)나 이름으로 찾기 — 핫도그, 비쵸비, 크림빵" autocomplete="off">
   </div>
 
   <div class="chips" id="chips">
@@ -136,118 +145,118 @@
     <button class="chip" data-cat="디저트">디저트</button>
   </div>
 
-  <nav class="quick" aria-label="번호 바로가기">
-    <a href="#item01"><span>01</span> 치킨</a>
-    <a href="#item02"><span>02</span> 만두</a>
-    <a href="#item03"><span>03</span> 몽쉘</a>
-  </nav>
-  <nav class="quick" aria-label="ep02 번호 바로가기">
-    <a href="#item04"><span>04</span> 핫도그</a>
-    <a href="#item05"><span>05</span> 비쵸비</a>
-    <a href="#item06"><span>06</span> 크림빵</a>
+  <nav class="quick" aria-label="편별 바로가기">
+    <a href="#ep02" data-target="ep02" class="active"><b>EP 02</b> <small>(최신)</small></a>
+    <a href="#ep01" data-target="ep01"><b>EP 01</b></a>
   </nav>
 
   <main id="list">
-    <div class="sec" data-ephead="ep01"><b>EP 01</b> 쿠팡 간식 TOP3 <span>· 번호 01·02·03</span></div>
-    <article class="card" id="item01" data-no="01" data-ep="ep01" data-cats="쿠팡,냉동,야식"
-             data-key="01 하림 용가리 치킨 냉동 1kg 치킨너겟 닭고기">
-      <div class="hero">
-        <span class="num">01<small>냉동·야식</small></span>
-        <span class="badge"><b>로켓배송</b></span>
-        <img src="img/item1.jpg" alt="하림 용가리 치킨 (냉동) 1kg 실제 상품 이미지" width="1080" height="1080">
-      </div>
-      <div class="body">
-        <h2>하림 용가리 치킨 (냉동), 1kg</h2>
-        <div class="price"><span class="sale">13,250원</span><span class="disc">21% ↓</span><span class="orig">16,900원</span></div>
-        <p class="meta"><b>국내산 닭고기 100%</b> · 에어프라이어 8~10분 · 후기 6.8만 · 1kg(2,800kcal)</p>
-        <a class="buy" href="https://link.coupang.com/a/jSl5BbBFTg" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
-        <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
-      </div>
-    </article>
+    <section class="ep" id="ep02" data-epkey="ep02">
+      <div class="sec" data-ephead="ep02"><b>EP 02</b> 출출한 밤 간식 TOP3 <span class="new">최신</span> <span>· 영상 속 01·02·03</span></div>
 
-    <article class="card" id="item02" data-no="02" data-ep="ep01" data-cats="쿠팡,냉동,야식"
-             data-key="02 비비고 왕교자 만두 냉동 315g 만두">
-      <div class="hero">
-        <span class="num">02<small>냉동·야식</small></span>
-        <span class="badge"><b>로켓프레시</b> 새벽배송</span>
-        <img src="img/item2.jpg" alt="비비고 왕교자 만두 (냉동) 315g 실제 상품 이미지" width="1080" height="1080">
-      </div>
-      <div class="body">
-        <h2>비비고 왕교자 만두 (냉동), 315g</h2>
-        <div class="price"><span class="sale">4,880원</span><span class="disc">38% ↓</span><span class="orig">7,980원</span></div>
-        <p class="meta"><b>찜기 7분</b>이면 쫄깃 · 후기 29.8만 · 315g(630kcal)</p>
-        <a class="buy" href="https://link.coupang.com/a/jSl7esxkg8" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
-        <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
-      </div>
-    </article>
+      <article class="card" id="ep02-01" data-no="01" data-ep="ep02" data-cats="쿠팡,냉동,야식"
+               data-key="01 고메 크리스피 핫도그 냉동 720g 80g 9개입 소시지 야식">
+        <div class="hero">
+          <span class="num">01<small>냉동·야식</small></span>
+          <span class="badge"><b>로켓프레시</b> 새벽배송</span>
+          <img src="img/item4.jpg" alt="고메 크리스피 핫도그 (냉동) 720g 9개입 실제 상품 이미지" width="1080" height="1080">
+        </div>
+        <div class="body">
+          <h2>고메 크리스피 핫도그 (냉동), 720g (80g×9개입)</h2>
+          <div class="price"><span class="sale">13,460원</span><span class="disc">29% ↓</span><span class="orig">18,980원</span></div>
+          <p class="meta"><b>현미감자 빵가루</b> · 24시간 저온 숙성 반죽 · 에어프라이어 180℃ 12~13분 · ★4.8 후기 5.5만</p>
+          <a class="buy" href="https://link.coupang.com/a/jTpebW9ALQ" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+          <div class="tip">가격은 2026-12-30 확인 · 변동될 수 있어요</div>
+        </div>
+      </article>
 
-    <article class="card" id="item03" data-no="03" data-ep="ep01" data-cats="쿠팡,디저트"
-             data-key="03 몽쉘 생크림 케이크 카카오 408g 초코 디저트">
-      <div class="hero">
-        <span class="num">03<small>디저트</small></span>
-        <span class="badge"><b>로켓배송</b></span>
-        <img src="img/item3.jpg" alt="몽쉘 생크림 케이크 카카오 408g 실제 상품 이미지" width="1080" height="1080">
-      </div>
-      <div class="body">
-        <h2>몽쉘 생크림 케이크 카카오, 408g</h2>
-        <div class="price"><span class="sale">3,600원</span><span class="disc">31% ↓</span><span class="orig">5,200원</span></div>
-        <p class="meta"><b>카카오 14.6%</b> 생크림 케이크 · 12봉입 · 후기 4.8만</p>
-        <a class="buy" href="https://link.coupang.com/a/jSl8zEZC5A" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
-        <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
-      </div>
-    </article>
+      <article class="card" id="ep02-02" data-no="02" data-ep="ep02" data-cats="쿠팡,간식"
+               data-key="02 오리온 비쵸비 비스킷 125g 5개입 초코 과자 간식">
+        <div class="hero">
+          <span class="num">02<small>간식·과자</small></span>
+          <span class="badge"><b>로켓프레시</b> 새벽배송</span>
+          <img src="img/item5.jpg" alt="오리온 비쵸비 비스킷 125g 5개입 실제 상품 이미지" width="1080" height="1080">
+        </div>
+        <div class="body">
+          <h2>오리온 비쵸비 비스킷, 125g (5개입)</h2>
+          <div class="price"><span class="sale">2,600원</span></div>
+          <p class="meta"><b>통밀 비스킷 사이 통초콜릿</b> · 밀크초콜릿 36% · ★4.9 후기 6,339</p>
+          <a class="buy" href="https://link.coupang.com/a/jTphmunYxo" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+          <div class="tip">가격은 2026-12-30 확인 · 변동될 수 있어요</div>
+        </div>
+      </article>
 
-    <div class="sec" data-ephead="ep02"><b>EP 02</b> 출출한 밤 TOP3 <span>· 영상 속 01·02·03 = 허브 04·05·06</span></div>
-    <article class="card" id="item04" data-no="04" data-ep="ep02" data-cats="쿠팡,냉동,야식"
-             data-key="04 고메 크리스피 핫도그 냉동 720g 80g 9개입 소시지 야식">
-      <div class="hero">
-        <span class="num">04<small>냉동·야식</small></span>
-        <span class="badge"><b>로켓프레시</b> 새벽배송</span>
-        <img src="img/item4.jpg" alt="고메 크리스피 핫도그 (냉동) 720g 9개입 실제 상품 이미지" width="1080" height="1080" loading="lazy">
-      </div>
-      <div class="body">
-        <h2>고메 크리스피 핫도그 (냉동), 720g (80g×9개입)</h2>
-        <div class="price"><span class="sale">13,460원</span><span class="disc">29% ↓</span><span class="orig">18,980원</span></div>
-        <p class="meta"><b>현미감자 빵가루</b> · 24시간 저온 숙성 반죽 · 에어프라이어 180℃ 12~13분 · ★4.8 후기 5.5만</p>
-        <a class="buy" href="https://link.coupang.com/a/jTpebW9ALQ" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
-        <div class="tip">가격은 2026-12-30 확인 · 변동될 수 있어요</div>
-      </div>
-    </article>
+      <article class="card" id="ep02-03" data-no="03" data-ep="ep02" data-cats="쿠팡,간식,디저트"
+               data-key="03 삼립 정통 크림빵 75g 1개입 빵 디저트 간식">
+        <div class="hero">
+          <span class="num">03<small>간식·디저트</small></span>
+          <span class="badge"><b>로켓프레시</b> 새벽배송</span>
+          <img src="img/item6.jpg" alt="삼립 정통 크림빵 75g 실제 상품 이미지" width="1080" height="1080">
+        </div>
+        <div class="body">
+          <h2>삼립 정통 크림빵, 75g (1개입)</h2>
+          <div class="price"><span class="sale">1,300원</span><span class="disc">24% ↓</span><span class="orig">1,700원</span></div>
+          <p class="meta"><b>1964년부터 국민 크림빵</b> · 하얀 크림 가득 · 소비기한 짧음 · ★4.5 후기 5.8만</p>
+          <a class="buy" href="https://link.coupang.com/a/jTpvR77ooS" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+          <div class="tip">가격은 2026-12-30 확인 · 변동될 수 있어요</div>
+        </div>
+      </article>
+    </section>
 
-    <article class="card" id="item05" data-no="05" data-ep="ep02" data-cats="쿠팡,간식"
-             data-key="05 오리온 비쵸비 비스킷 125g 5개입 초코 과자 간식">
-      <div class="hero">
-        <span class="num">05<small>간식·과자</small></span>
-        <span class="badge"><b>로켓프레시</b> 새벽배송</span>
-        <img src="img/item5.jpg" alt="오리온 비쵸비 비스킷 125g 5개입 실제 상품 이미지" width="1080" height="1080" loading="lazy">
-      </div>
-      <div class="body">
-        <h2>오리온 비쵸비 비스킷, 125g (5개입)</h2>
-        <div class="price"><span class="sale">2,600원</span></div>
-        <p class="meta"><b>통밀 비스킷 사이 통초콜릿</b> · 밀크초콜릿 36% · ★4.9 후기 6,339</p>
-        <a class="buy" href="https://link.coupang.com/a/jTphmunYxo" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
-        <div class="tip">가격은 2026-12-30 확인 · 변동될 수 있어요</div>
-      </div>
-    </article>
+    <section class="ep" id="ep01" data-epkey="ep01">
+      <div class="sec" data-ephead="ep01"><b>EP 01</b> 새벽 간식 TOP3 <span>· 영상 속 01·02·03</span></div>
 
-    <article class="card" id="item06" data-no="06" data-ep="ep02" data-cats="쿠팡,간식,디저트"
-             data-key="06 삼립 정통 크림빵 75g 1개입 빵 디저트 간식">
-      <div class="hero">
-        <span class="num">06<small>간식·디저트</small></span>
-        <span class="badge"><b>로켓프레시</b> 새벽배송</span>
-        <img src="img/item6.jpg" alt="삼립 정통 크림빵 75g 실제 상품 이미지" width="1080" height="1080" loading="lazy">
-      </div>
-      <div class="body">
-        <h2>삼립 정통 크림빵, 75g (1개입)</h2>
-        <div class="price"><span class="sale">1,300원</span><span class="disc">24% ↓</span><span class="orig">1,700원</span></div>
-        <p class="meta"><b>1964년부터 국민 크림빵</b> · 하얀 크림 가득 · 소비기한 짧음 · ★4.5 후기 5.8만</p>
-        <a class="buy" href="https://link.coupang.com/a/jTpvR77ooS" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
-        <div class="tip">가격은 2026-12-30 확인 · 변동될 수 있어요</div>
-      </div>
-    </article>
+      <article class="card" id="ep01-01" data-no="01" data-ep="ep01" data-cats="쿠팡,냉동,야식"
+               data-key="01 하림 용가리 치킨 냉동 1kg 치킨너겟 닭고기">
+        <div class="hero">
+          <span class="num">01<small>냉동·야식</small></span>
+          <span class="badge"><b>로켓배송</b></span>
+          <img src="img/item1.jpg" alt="하림 용가리 치킨 (냉동) 1kg 실제 상품 이미지" width="1080" height="1080">
+        </div>
+        <div class="body">
+          <h2>하림 용가리 치킨 (냉동), 1kg</h2>
+          <div class="price"><span class="sale">13,250원</span><span class="disc">21% ↓</span><span class="orig">16,900원</span></div>
+          <p class="meta"><b>국내산 닭고기 100%</b> · 에어프라이어 8~10분 · 후기 6.8만 · 1kg(2,800kcal)</p>
+          <a class="buy" href="https://link.coupang.com/a/jSl5BbBFTg" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+          <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
+        </div>
+      </article>
+
+      <article class="card" id="ep01-02" data-no="02" data-ep="ep01" data-cats="쿠팡,냉동,야식"
+               data-key="02 비비고 왕교자 만두 냉동 315g 만두">
+        <div class="hero">
+          <span class="num">02<small>냉동·야식</small></span>
+          <span class="badge"><b>로켓프레시</b> 새벽배송</span>
+          <img src="img/item2.jpg" alt="비비고 왕교자 만두 (냉동) 315g 실제 상품 이미지" width="1080" height="1080">
+        </div>
+        <div class="body">
+          <h2>비비고 왕교자 만두 (냉동), 315g</h2>
+          <div class="price"><span class="sale">4,880원</span><span class="disc">38% ↓</span><span class="orig">7,980원</span></div>
+          <p class="meta"><b>찜기 7분</b>이면 쫄깃 · 후기 29.8만 · 315g(630kcal)</p>
+          <a class="buy" href="https://link.coupang.com/a/jSl7esxkg8" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+          <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
+        </div>
+      </article>
+
+      <article class="card" id="ep01-03" data-no="03" data-ep="ep01" data-cats="쿠팡,디저트"
+               data-key="03 몽쉘 생크림 케이크 카카오 408g 초코 디저트">
+        <div class="hero">
+          <span class="num">03<small>디저트</small></span>
+          <span class="badge"><b>로켓배송</b></span>
+          <img src="img/item3.jpg" alt="몽쉘 생크림 케이크 카카오 408g 실제 상품 이미지" width="1080" height="1080">
+        </div>
+        <div class="body">
+          <h2>몽쉘 생크림 케이크 카카오, 408g</h2>
+          <div class="price"><span class="sale">3,600원</span><span class="disc">31% ↓</span><span class="orig">5,200원</span></div>
+          <p class="meta"><b>카카오 14.6%</b> 생크림 케이크 · 12봉입 · 후기 4.8만</p>
+          <a class="buy" href="https://link.coupang.com/a/jSl8zEZC5A" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>
+          <div class="tip">가격은 2026-12-29 확인 · 변동될 수 있어요</div>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <div class="empty" id="empty">찾는 번호가 없어요. 01~06 또는 이름으로 검색해 보세요.</div>
+  <div class="empty" id="empty">찾는 번호가 없어요. EP와 번호(01~03) 또는 이름으로 검색해 보세요.</div>
 
   <!-- 최저가레이더 텔레그램 핫딜 채널 -->
   <a class="radar" href="https://t.me/PriceRadarKR" target="_blank" rel="noopener">
@@ -267,7 +276,7 @@
 
   <footer>
     <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p>가격·할인·배송 정보는 2026-12-29(01~03) · 2026-12-30(04~06) KST 확인 기준이며 실제 가격과 다를 수 있습니다. 최종 가격·옵션·재고는 쿠팡에서 확인해 주세요.</p>
+    <p>가격·할인·배송 정보는 EP 01 2026-12-29 · EP 02 2026-12-30 KST 확인 기준이며 실제 가격과 다를 수 있습니다. 최종 가격·옵션·재고는 쿠팡에서 확인해 주세요.</p>
     <p>© 먹방꿀템실험실 · @mukbang_ggultem_lab · <a href="https://www.instagram.com/mukbang_ggultem_lab/" target="_blank" rel="noopener">Instagram</a></p>
   </footer>
 </div>
@@ -277,9 +286,11 @@
   var q = document.getElementById('q');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var heads = Array.prototype.slice.call(document.querySelectorAll('[data-ephead]'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.ep'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.quick a'));
   var empty = document.getElementById('empty');
   var cat = '전체';
+
   function apply(){
     var term = (q.value || '').trim().toLowerCase();
     var shown = 0;
@@ -291,12 +302,29 @@
       c.hidden = !ok;
       if (ok) shown++;
     });
-    heads.forEach(function(h){
-      var any = cards.some(function(c){ return !c.hidden && c.dataset.ep === h.dataset.ephead; });
-      h.style.display = any ? '' : 'none';
+    secs.forEach(function(s){
+      var any = cards.some(function(c){ return !c.hidden && c.dataset.ep === s.dataset.epkey; });
+      s.style.display = any ? '' : 'none';
     });
     empty.classList.toggle('on', shown === 0);
+    updateActive();
   }
+
+  function updateActive(){
+    var y = window.scrollY + 90;
+    var cur = '';
+    secs.forEach(function(s){
+      if (s.style.display === 'none') return;
+      if (s.offsetTop <= y) cur = s.id;
+    });
+    if (!cur) {
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].style.display !== 'none') { cur = secs[i].id; break; }
+      }
+    }
+    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.target === cur); });
+  }
+
   q.addEventListener('input', apply);
   chips.forEach(function(ch){
     ch.addEventListener('click', function(){
@@ -306,6 +334,17 @@
       apply();
     });
   });
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(e){
+      var target = document.getElementById(t.dataset.target);
+      if (!target || target.style.display === 'none') return;
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null, '', '#' + target.id);
+    });
+  });
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
 })();
 </script>
 </body>
