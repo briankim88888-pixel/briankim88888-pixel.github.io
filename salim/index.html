@@ -70,6 +70,23 @@
   .sister-title { display: block; margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
   .sister-sub { display: block; margin: 0 0 12px; font-size: 13px; color: var(--sub); line-height: 1.5; }
   .sister-btn { display: block; text-align: center; background: linear-gradient(180deg, #ffc94a 0%, #f2ab1c 100%); color: #3a2a00; font-size: 15px; font-weight: 800; padding: 12px 14px; border-radius: 14px; box-shadow: 0 4px 12px rgba(233, 168, 28, 0.28); }
+
+  /* 검색창 */
+  .searchbar { position: sticky; top: 0; z-index: 20; margin: 0 -8px 12px; padding: 8px 8px 6px; background: var(--bg); }
+  .search-row { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 0 10px 0 12px; box-shadow: 0 4px 14px rgba(120, 100, 60, 0.08); }
+  .search-row:focus-within { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(143, 203, 182, 0.28); }
+  .search-row svg { flex: none; opacity: 0.55; }
+  .search-row input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 15.5px; font-family: inherit; }
+  .search-row input::placeholder { color: #a59d8d; }
+  .search-row input::-webkit-search-cancel-button, .search-row input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+  .clear { flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #ebe4d6; color: #6f6a60; font-size: 17px; font-weight: 700; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .clear[hidden] { display: none; }
+  .clear:active { background: #ddd4c2; }
+  .search-meta { margin: 6px 4px 0; font-size: 12.5px; font-weight: 700; color: var(--mint-deep); text-align: right; }
+  .search-meta[hidden] { display: none; }
+  .empty { margin: 26px 0 8px; text-align: center; color: var(--sub); font-size: 14px; line-height: 1.6; }
+  .empty[hidden] { display: none; }
+  .item[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -87,6 +104,18 @@
     <span class="radar-tag">📢 텔레그램 핫딜 채널</span>
     <span class="radar-link"><b>🔥 최저가레이더</b> · 쿠팡 실시간 초특가 알림 채널 들어가기 →</span>
   </a>
+
+  <!-- 🔎 번호 · 제품명 즉시 검색 -->
+  <div class="searchbar" role="search">
+    <div class="search-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6f6a60" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="번호 또는 제품명 검색 (예: 22, 접시)" autocomplete="off" aria-label="번호 또는 제품명 검색">
+      <button type="button" class="clear" id="qclear" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div class="search-meta" id="qmeta" aria-live="polite" hidden></div>
+  </div>
+
+  <div class="empty" id="empty" hidden>일치하는 상품이 없어요. 다른 번호나 키워드로 검색해 보세요.</div>
 
   <!--
     ▶ 꿀템 추가 방법 (5편 이후)
@@ -508,5 +537,92 @@
   </footer>
 
 </div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var clearBtn = document.getElementById('qclear');
+  var meta = document.getElementById('qmeta');
+  var empty = document.getElementById('empty');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.list .item'));
+
+  var data = items.map(function(el){
+    var numEl = el.querySelector('.num');
+    var m = (numEl ? numEl.textContent : '').match(/\d+/);
+    var h2 = el.querySelector('h2');
+    var text = (el.textContent || '').replace(/\s+/g, ' ').toLowerCase();
+    return {
+      el: el,
+      no: m ? parseInt(m[0], 10) : NaN,
+      title: h2 ? h2.textContent.toLowerCase() : '',
+      text: text
+    };
+  });
+
+  function matchText(term){
+    var terms = term.split(/\s+/).filter(Boolean);
+    var shown = 0;
+    data.forEach(function(d){
+      var ok = terms.every(function(t){
+        var n = t.match(/^#?0*(\d+)$/);
+        if (n) {
+          var want = parseInt(n[1], 10);
+          if (d.no === want) return true;
+        }
+        return d.text.indexOf(t) >= 0;
+      });
+      d.el.hidden = !ok;
+      if (ok) shown++;
+    });
+    return shown;
+  }
+
+  function apply(){
+    var raw = q.value || '';
+    var term = raw.trim().toLowerCase();
+    clearBtn.hidden = raw.length === 0;
+
+    if (!term) {
+      data.forEach(function(d){ d.el.hidden = false; });
+      meta.hidden = true;
+      meta.textContent = '';
+      empty.hidden = true;
+      return;
+    }
+
+    var shown = 0;
+    var numMatch = term.match(/^#?\s*0*(\d+)$/);
+    if (numMatch) {
+      var wantNo = parseInt(numMatch[1], 10);
+      var hits = data.filter(function(d){ return d.no === wantNo; });
+      if (hits.length) {
+        data.forEach(function(d){ d.el.hidden = hits.indexOf(d) < 0; });
+        shown = hits.length;
+      } else {
+        shown = matchText(term);
+      }
+    } else {
+      shown = matchText(term);
+    }
+
+    meta.hidden = false;
+    meta.textContent = '검색 결과 ' + shown + '개';
+    empty.hidden = shown !== 0;
+  }
+
+  q.addEventListener('input', apply);
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      q.value = '';
+      apply();
+    }
+  });
+  clearBtn.addEventListener('click', function(){
+    q.value = '';
+    apply();
+    q.focus();
+  });
+})();
+</script>
 </body>
 </html>

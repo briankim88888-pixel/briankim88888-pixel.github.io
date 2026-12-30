@@ -30,11 +30,22 @@
   header .sub{font-size:13.5px; color:var(--muted); margin:0 0 16px;}
 
   .search{display:flex; align-items:center; background:var(--card); border:1px solid var(--line);
-    border-radius:14px; padding:0 12px; gap:8px;}
-  .search input{flex:1; height:46px; background:transparent; border:0; outline:0; color:var(--text);
-    font-size:15.5px;}
+    border-radius:14px; padding:0 10px 0 12px; gap:8px;}
+  .search:focus-within{border-color:var(--mint); box-shadow:0 0 0 3px rgba(61,242,200,.18);}
+  .search input{flex:1; min-width:0; height:46px; background:transparent; border:0; outline:0; color:var(--text);
+    font-size:15.5px; font-family:inherit;}
   .search input::placeholder{color:#6f818c;}
+  .search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none;}
   .search svg{flex:none; opacity:.75}
+  .search .clear{flex:none; display:flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0;
+    border:0; border-radius:50%; background:#26333d; color:#d7e3e9; font-size:17px; font-weight:800; line-height:1; cursor:pointer;}
+  .search .clear[hidden]{display:none}
+  .search .clear:active{background:#33444f}
+  .search-meta{font-size:12px; font-weight:700; color:var(--mint); margin:6px 2px 0; text-align:right;}
+  .search-meta[hidden]{display:none}
+
+  /* 검색창 + EP 탭 함께 고정 */
+  .stickybar{position:sticky; top:0; z-index:20; margin:10px -16px 4px; padding:8px 16px 8px; background:var(--bg);}
 
   .chips{display:flex; gap:8px; margin:12px 0 4px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none;}
   .chips::-webkit-scrollbar{display:none}
@@ -43,8 +54,7 @@
   .chip.active{background:var(--mint); border-color:var(--mint); color:#04231c;}
 
   /* 편별 탭 빠른 이동 */
-  .quick{position:sticky; top:0; z-index:20; display:flex; gap:8px;
-    margin:10px -16px 4px; padding:10px 16px 8px; background:var(--bg);}
+  .quick{display:flex; gap:8px; margin:8px 0 0; padding:0; background:transparent;}
   .quick a{flex:1; display:flex; align-items:center; justify-content:center; gap:5px;
     text-decoration:none; color:var(--muted); font-weight:800; font-size:13px;
     padding:10px 0; border-radius:12px; background:#101920; border:1px solid var(--line);}
@@ -54,7 +64,7 @@
   .quick a.active{background:var(--mint); border-color:var(--mint);}
   .quick a.active b, .quick a.active small{color:#04231c;}
 
-  .ep{scroll-margin-top:64px;}
+  .ep{scroll-margin-top:144px;}
   .sec{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; margin:18px 2px 10px;
     font-size:13px; font-weight:800; color:var(--muted); letter-spacing:.1px;}
   .sec b{color:var(--mint); font-size:14px; font-weight:900;}
@@ -131,11 +141,6 @@
     <p class="sub">편별로 모아봤어요 · 영상 속 번호 01·02·03 그대로</p>
   </header>
 
-  <div class="search">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb0ba" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-    <input id="q" type="search" inputmode="search" placeholder="번호(01)나 이름으로 찾기 — 핫도그, 비쵸비, 크림빵" autocomplete="off">
-  </div>
-
   <div class="chips" id="chips">
     <button class="chip active" data-cat="전체">전체</button>
     <button class="chip" data-cat="쿠팡">쿠팡</button>
@@ -145,10 +150,18 @@
     <button class="chip" data-cat="디저트">디저트</button>
   </div>
 
-  <nav class="quick" aria-label="편별 바로가기">
-    <a href="#ep02" data-target="ep02" class="active"><b>EP 02</b> <small>(최신)</small></a>
-    <a href="#ep01" data-target="ep01"><b>EP 01</b></a>
-  </nav>
+  <div class="stickybar" role="search">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb0ba" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="EP 또는 간식명 검색 (예: 02, 핫도그)" autocomplete="off" aria-label="EP 또는 간식명 검색">
+      <button type="button" class="clear" id="qclear" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div class="search-meta" id="qmeta" aria-live="polite" hidden></div>
+    <nav class="quick" aria-label="편별 바로가기">
+      <a href="#ep02" data-target="ep02" class="active"><b>EP 02</b> <small>(최신)</small></a>
+      <a href="#ep01" data-target="ep01"><b>EP 01</b></a>
+    </nav>
+  </div>
 
   <main id="list">
     <section class="ep" id="ep02" data-epkey="ep02">
@@ -284,34 +297,94 @@
 <script>
 (function(){
   var q = document.getElementById('q');
+  var clearBtn = document.getElementById('qclear');
+  var meta = document.getElementById('qmeta');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var secs = Array.prototype.slice.call(document.querySelectorAll('.ep'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.quick a'));
   var empty = document.getElementById('empty');
+  var stickybar = document.querySelector('.stickybar');
   var cat = '전체';
 
+  var epNums = secs.map(function(s){ return parseInt((s.dataset.epkey || '').replace(/^ep/, ''), 10); })
+                    .filter(function(n){ return !isNaN(n); });
+
+  var items = cards.map(function(c){
+    var epKey = (c.dataset.ep || '').toLowerCase();
+    var epNum = parseInt(epKey.replace(/^ep/, ''), 10);
+    var slot = parseInt(c.dataset.no || '', 10);
+    var titleEl = c.querySelector('.body h2');
+    var bodyEl = c.querySelector('.body');
+    var text = ((c.dataset.key || '') + ' ' + (titleEl ? titleEl.textContent : '') + ' ' + (bodyEl ? bodyEl.textContent : ''))
+      .replace(/\s+/g, ' ').toLowerCase();
+    return {
+      el: c,
+      epKey: epKey,
+      epNum: epNum,
+      slot: slot,
+      cats: (c.dataset.cats || '').split(',').filter(Boolean),
+      text: text
+    };
+  });
+
+  function parseQuery(raw){
+    var norm = raw.trim().toLowerCase().replace(/ep\s*0*(\d+)/g, 'ep$1');
+    var tokens = norm.split(/\s+/).filter(Boolean);
+    var info = { ep: null, slot: null, texts: [], active: tokens.length > 0 };
+    tokens.forEach(function(tk){
+      var m = tk.match(/^#?ep0*(\d+)$/);
+      if (m){ info.ep = parseInt(m[1], 10); return; }
+      var sm = tk.match(/^#0*(\d+)$/);
+      if (sm){ info.slot = parseInt(sm[1], 10); return; }
+      if (/^\d+$/.test(tk)){
+        var n = parseInt(tk.replace('#', ''), 10);
+        if (info.ep === null && epNums.indexOf(n) >= 0){ info.ep = n; return; }
+        if (n >= 1 && n <= 3){ info.slot = n; return; }
+      }
+      info.texts.push(tk);
+    });
+    return info;
+  }
+
+  function matches(it, info){
+    if (info.ep !== null && it.epNum !== info.ep) return false;
+    if (info.slot !== null && it.slot !== info.slot) return false;
+    for (var i = 0; i < info.texts.length; i++){
+      if (it.text.indexOf(info.texts[i]) < 0) return false;
+    }
+    return true;
+  }
+
   function apply(){
-    var term = (q.value || '').trim().toLowerCase();
+    var raw = q.value || '';
+    clearBtn.hidden = raw.length === 0;
+    var info = parseQuery(raw);
     var shown = 0;
-    cards.forEach(function(c){
-      var okCat = (cat === '전체') || (',' + c.dataset.cats + ',').indexOf(',' + cat + ',') >= 0;
-      var hay = (c.dataset.key + ' ' + c.dataset.no + ' ' + c.dataset.cats).toLowerCase();
-      var okQ = !term || hay.indexOf(term) >= 0;
-      var ok = okCat && okQ;
-      c.hidden = !ok;
+    items.forEach(function(it){
+      var okCat = (cat === '전체') || it.cats.indexOf(cat) >= 0;
+      var ok = okCat && matches(it, info);
+      it.el.hidden = !ok;
       if (ok) shown++;
     });
     secs.forEach(function(s){
-      var any = cards.some(function(c){ return !c.hidden && c.dataset.ep === s.dataset.epkey; });
+      var any = items.some(function(it){ return !it.el.hidden && it.el.dataset.ep === s.dataset.epkey; });
       s.style.display = any ? '' : 'none';
     });
+    tabs.forEach(function(t){
+      var target = document.getElementById(t.dataset.target);
+      t.style.display = (target && target.style.display !== 'none') ? '' : 'none';
+    });
+    var filtering = info.active || cat !== '전체';
+    meta.hidden = !filtering;
+    meta.textContent = filtering ? ('검색 결과 ' + shown + '개') : '';
     empty.classList.toggle('on', shown === 0);
     updateActive();
   }
 
   function updateActive(){
-    var y = window.scrollY + 90;
+    var off = (stickybar ? stickybar.offsetHeight : 90) + 16;
+    var y = window.scrollY + off;
     var cur = '';
     secs.forEach(function(s){
       if (s.style.display === 'none') return;
@@ -326,6 +399,17 @@
   }
 
   q.addEventListener('input', apply);
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      q.value = '';
+      apply();
+    }
+  });
+  clearBtn.addEventListener('click', function(){
+    q.value = '';
+    apply();
+    q.focus();
+  });
   chips.forEach(function(ch){
     ch.addEventListener('click', function(){
       chips.forEach(function(x){ x.classList.remove('active'); });
@@ -344,7 +428,7 @@
     });
   });
   window.addEventListener('scroll', updateActive, {passive:true});
-  updateActive();
+  apply();
 })();
 </script>
 </body>
