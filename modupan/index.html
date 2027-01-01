@@ -28,7 +28,7 @@
 </script>
 <!--
   ════════════════════════════════════════════════════════════════════════
-  모두판 (MODUPAN) v4 — 단일 파일 (외부 CDN · 외부 폰트 · 트래커 0건)
+  모두판 (MODUPAN) v4.1 — 단일 파일 (외부 CDN · 외부 폰트 · 트래커 0건) · 1주 차 보유 채널 6종(공식/자사)
   ════════════════════════════════════════════════════════════════════════
   [로고 — 앰버 골드 시바 가로형 (브라이언님 최종 확정 = 3번)]
   1) 원본: downloads/modupan-logo-v3/logo_3_gold_shiba_transparent.png (894×396 RGBA)
@@ -86,6 +86,9 @@
     --clk-bg:#F8FAFC; --clk-b:#E5E9F0; --clk-cc:#1D4ED8; --clk-city:#334155; --clk-time:#0F172A; --clk-sec:#5C6B80;
     --src-official-bg:#EEF2F7; --src-official-ink:#475569; --src-official-b:#CBD5E1;
     --src-ad-bg:#FEF3C7; --src-ad-ink:#92400E; --src-ad-b:#FCD34D;
+    --own-badge-bg:#0F172A; --own-badge-ink:#FFFFFF; --own-badge-b:#0F172A;
+    --own-cat-bg:#EEF2F7; --own-cat-ink:#475569; --own-cat-b:#E2E8F0;
+    --own-accent:#1D4ED8;
     --poll-bg:#FFFFFF; --poll-b:#E5E9F0;
     --poll-opt-bg:#F8FAFC; --poll-opt-b:#E2E8F0; --poll-opt-hover:#EFF6FF; --poll-opt-hover-b:#93C5FD;
     --poll-pick-bg:#EFF6FF; --poll-pick-b:#2563EB; --poll-pick-ink:#1D4ED8;
@@ -166,6 +169,9 @@
     --clk-bg:rgba(255,255,255,.04); --clk-b:rgba(255,255,255,.10); --clk-cc:#E4C15C; --clk-city:#C6CDD8; --clk-time:#F4F5F7; --clk-sec:#7C8596;
     --src-official-bg:rgba(255,255,255,.06); --src-official-ink:#A9B1BE; --src-official-b:rgba(255,255,255,.14);
     --src-ad-bg:rgba(212,175,55,.16); --src-ad-ink:#F1D77E; --src-ad-b:rgba(212,175,55,.45);
+    --own-badge-bg:#D4AF37; --own-badge-ink:#1B1503; --own-badge-b:#D4AF37;
+    --own-cat-bg:rgba(255,255,255,.06); --own-cat-ink:#C6CDD8; --own-cat-b:rgba(255,255,255,.14);
+    --own-accent:#D4AF37;
     --poll-bg:linear-gradient(180deg,#151A22 0%,#11151B 100%); --poll-b:#var(--line); --poll-b:var(--line);
     --poll-opt-bg:rgba(255,255,255,.04); --poll-opt-b:rgba(255,255,255,.12); --poll-opt-hover:rgba(212,175,55,.08); --poll-opt-hover-b:rgba(212,175,55,.45);
     --poll-pick-bg:rgba(212,175,55,.12); --poll-pick-b:#D4AF37; --poll-pick-ink:#F1D77E;
@@ -323,8 +329,71 @@
   .legend{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--mute); white-space:nowrap}
   .legend .src-badge{height:20px; font-size:10px; padding:0 7px}
 
+  /* ═══════════════════════════════════════════════════════════════
+     v4.1 — 운영팀 보유 채널 6종 (디렉터리형 · 공식/자사)
+     · 카드 = 공식/자사 배지 + 카테고리 태그 + 최종 확인일 + 한 줄 설명 + 실제 URL 링크
+     · 별점·별점 순위표 없음. 외부 채널이 모이면 점수형 랭킹은 별도 공개.
+     ═══════════════════════════════════════════════════════════════ */
+  .owned-sec{margin-top:16px}
+  .owned-sec .sec-head{margin-bottom:10px}
+  .owned-sec .legend{white-space:normal; flex-wrap:wrap; row-gap:4px}
+  .owned-sec .legend .own-badge{flex:0 0 auto}
+  .owned-statement{display:flex; align-items:flex-start; gap:8px; margin:0 0 12px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); border-left:3px solid var(--own-accent); background:var(--surface); font-size:12.5px; color:var(--sub); line-height:1.55; word-break:keep-all}
+  .owned-statement svg{flex:0 0 15px; width:15px; height:15px; margin-top:2px; color:var(--own-accent)}
+  .owned-statement b{color:var(--ink); font-weight:800}
+  .owned-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+
+  .own-card{position:relative; display:flex; flex-direction:column; gap:8px; min-width:0; padding:17px 16px 12px; border-radius:18px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-card); overflow:hidden; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
+  .own-card::before{content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg, var(--o1), var(--o2))}
+  .own-card:hover{transform:translateY(-2px); border-color:var(--line-2); box-shadow:var(--shadow-hover)}
+  .own-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .own-badge{display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:-0.01em; line-height:1; white-space:nowrap; color:var(--own-badge-ink); background:var(--own-badge-bg); border:1px solid var(--own-badge-b)}
+  .own-cat{display:inline-flex; align-items:center; height:22px; padding:0 8px; border-radius:7px; font-size:11px; font-weight:800; letter-spacing:-0.01em; line-height:1; white-space:nowrap; color:var(--own-cat-ink); background:var(--own-cat-bg); border:1px solid var(--own-cat-b)}
+  .own-date{margin-left:auto; height:22px; padding:0 8px; font-size:10.5px; font-weight:800}
+  .own-date svg{width:11px; height:11px}
+  .own-head{display:flex; align-items:center; gap:9px; min-width:0; margin-top:2px}
+  .own-orb{flex:0 0 auto; width:36px; height:36px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; color:#FFFFFF; background:linear-gradient(135deg, var(--o1), var(--o2)); box-shadow:0 6px 14px var(--o-glow), inset 0 1px 0 rgba(255,255,255,.28)}
+  .own-orb svg{width:18px; height:18px; stroke-width:2}
+  .own-title{margin:0; font-size:20px; font-weight:900; letter-spacing:-0.04em; line-height:1.2; color:var(--ink); word-break:keep-all}
+  .own-desc{margin:0; font-size:13px; font-weight:600; color:var(--sub); line-height:1.5; letter-spacing:-0.01em; word-break:keep-all}
+  .own-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+  .own-link{display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 10px 0 11px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface-2); font-size:12px; font-weight:800; letter-spacing:-0.02em; color:var(--ink); white-space:nowrap; transition:border-color .15s, color .15s, background .15s}
+  .own-link svg{width:11px; height:11px; color:var(--o1); flex:0 0 auto}
+  .own-link:hover{border-color:var(--o1); color:var(--o1); background:var(--surface)}
+  .own-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:9px; border-top:1px dashed var(--line-3)}
+  .own-where{display:inline-flex; align-items:center; gap:5px; min-width:0; font-size:11px; font-weight:700; color:var(--mute); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .own-where i{width:6px; height:6px; border-radius:50%; background:var(--o1); flex:0 0 auto}
+  .own-report{display:inline-flex; align-items:center; gap:3px; flex:0 0 auto; font-size:10.5px; font-weight:700; color:var(--mute); white-space:nowrap; padding:2px 0; line-height:1}
+  .own-report:hover{color:var(--accent)}
+  .own-report svg{width:10px; height:10px; flex:0 0 auto}
+
+  /* 카드별 채널 컬러 (라이트) */
+  .o-note{--o1:#A97C10; --o2:#E2C275; --o-glow:rgba(169,124,16,.20)}
+  .o-radar{--o1:#0369A1; --o2:#38BDF8; --o-glow:rgba(3,105,161,.20)}
+  .o-narak{--o1:#BE123C; --o2:#FB7185; --o-glow:rgba(190,18,60,.20)}
+  .o-solar{--o1:#B45309; --o2:#FBBF24; --o-glow:rgba(180,83,9,.20)}
+  .o-gyeol{--o1:#6D28D9; --o2:#A78BFA; --o-glow:rgba(109,40,217,.20)}
+  .o-books{--o1:#0F766E; --o2:#2DD4BF; --o-glow:rgba(15,118,110,.20)}
+
+  /* 외부 추천 채널 · 광고 슬롯 (배너존) 제목 */
+  .zone-head{display:flex; flex-direction:column; gap:4px; padding-top:2px}
+  .zone-head h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.3}
+
+  /* v4.1 사기 제보 안내 (오픈형 게시판 아님) */
+  .rep-policy{margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:12px 18px; flex-wrap:wrap; padding:15px 18px; border-radius:16px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-sm)}
+  .rp-main{display:flex; align-items:flex-start; gap:10px; min-width:0; flex:1 1 420px}
+  .rp-ic{flex:0 0 36px; width:36px; height:36px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; background:var(--own-cat-bg); border:1px solid var(--line); color:var(--own-accent)}
+  .rp-ic svg{width:17px; height:17px}
+  .rep-policy h2{margin:0 0 3px; font-size:15.5px; font-weight:800; letter-spacing:-0.03em; color:var(--ink)}
+  .rep-policy p{margin:0; font-size:12.5px; color:var(--sub); line-height:1.6; word-break:keep-all}
+  .rep-policy p b{color:var(--ink); font-weight:800}
+  .rp-btn{flex:0 0 auto; height:36px; font-size:12.5px; gap:6px}
+  .rp-btn svg{width:13px; height:13px}
+  .rep-policy-line{margin:8px 0 2px; padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:var(--surface-2); font-size:11.5px; color:var(--sub); line-height:1.55; word-break:keep-all}
+  .rep-policy-line b{color:var(--ink); font-weight:800}
+
   /* ───── Banner zone ───── */
-  .banner-zone{margin-top:14px; display:flex; flex-direction:column; gap:12px}
+  .banner-zone{margin-top:24px; display:flex; flex-direction:column; gap:12px}
   .banner-group{display:grid; gap:12px}
   .banner-group.full{grid-template-columns:minmax(0,1fr)}
   .banner-group.half{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -674,6 +743,7 @@
   }
   @media (max-width:1100px){
     .rank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .owned-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .b-wm{right:190px}
     .masthead{flex-wrap:wrap; row-gap:7px; padding-bottom:6px}
     .brand{order:0}
@@ -721,6 +791,12 @@
     .footer{margin-top:46px}
     .rank-sec{margin-top:26px}
     .sec-title h2{font-size:20px}
+    .owned-grid{grid-template-columns:minmax(0,1fr)}
+    .own-card{padding:16px 14px 12px; border-radius:16px}
+    .own-title{font-size:19px}
+    .rep-policy{padding:14px 14px; border-radius:15px}
+    .rp-btn{align-self:flex-start}
+    .owned-sec .legend{font-size:10.8px}
     .modal-overlay{padding:12px; align-items:flex-start}
     .modal{max-height:calc(100vh - 24px); padding:20px 16px 16px; border-radius:20px}
     .modal h3{font-size:19px}
@@ -833,6 +909,24 @@
   [data-theme="dark"] .rk-m{filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
   [data-theme="dark"] .modal-sub, [data-theme="dark"] .modal-note{color:var(--sub)}
   [data-theme="dark"] .theme-toggle{box-shadow:none}
+
+  /* ═══════════════════════════════════════════════════════════════
+     v4.1 다크 보정 — 보유 채널 카드 · 사기 제보 안내
+     ═══════════════════════════════════════════════════════════════ */
+  [data-theme="dark"] .own-card{background:linear-gradient(180deg,#151A22 0%,#11151B 100%); box-shadow:var(--shadow-card)}
+  [data-theme="dark"] .own-card:hover{border-color:rgba(212,175,55,.35); box-shadow:var(--shadow-hover)}
+  [data-theme="dark"] .own-link{background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.14)}
+  [data-theme="dark"] .own-link:hover{border-color:var(--o1); color:var(--o1); background:rgba(255,255,255,.07)}
+  [data-theme="dark"] .own-orb{color:#0B0D10; box-shadow:0 6px 14px var(--o-glow), inset 0 1px 0 rgba(255,255,255,.35)}
+  [data-theme="dark"] .o-note{--o1:#F1D77E; --o2:#B8922A; --o-glow:rgba(241,215,126,.18)}
+  [data-theme="dark"] .o-radar{--o1:#7DD3FC; --o2:#0EA5E9; --o-glow:rgba(125,211,252,.20)}
+  [data-theme="dark"] .o-narak{--o1:#FDA4AF; --o2:#E11D48; --o-glow:rgba(253,164,175,.20)}
+  [data-theme="dark"] .o-solar{--o1:#FCD34D; --o2:#F59E0B; --o-glow:rgba(252,211,77,.18)}
+  [data-theme="dark"] .o-gyeol{--o1:#C4B5FD; --o2:#7C3AED; --o-glow:rgba(196,181,253,.20)}
+  [data-theme="dark"] .o-books{--o1:#5EEAD4; --o2:#14B8A6; --o-glow:rgba(94,234,212,.18)}
+  [data-theme="dark"] .owned-statement{background:linear-gradient(180deg,#151A22 0%,#11151B 100%)}
+  [data-theme="dark"] .rep-policy{background:linear-gradient(180deg,#151A22 0%,#11151B 100%)}
+  [data-theme="dark"] .rep-policy-line{background:rgba(255,255,255,.04)}
 </style>
 </head>
 <body>
@@ -908,7 +1002,7 @@
 </header>
 
 <main class="wrap" id="main">
-  <h1 class="sr-only">모두판 (MODUPAN) — 재테크·부업·꿀템 합법 채널·사이트 큐레이션 랭킹</h1>
+  <h1 class="sr-only">모두판 (MODUPAN) — 재테크·부업·꿀템 합법 채널·사이트 큐레이션 디렉토리</h1>
 
   <!-- ───── 신뢰 고지 + 최종 확인일 + 입점 심사 체크리스트 ───── -->
   <div class="notice" role="note">
@@ -917,14 +1011,35 @@
       <span><b>불법 도박 · 성인 · 레플리카 · 토렌트 · 종목 리딩방</b>은 절대 등록하지 않습니다. 공개된 합법 채널과 공식 사이트만 모읍니다.</span>
     </div>
     <div class="notice-side">
-      <span class="verified-chip" title="모두판에 수록된 링크·카테고리를 마지막으로 확인한 날짜"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>최종 확인일: 2027-01-01</span>
+      <span class="verified-chip" title="모두판에 수록된 링크·카테고리를 마지막으로 확인한 날짜"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>최종 확인일: 2027-01-02</span>
       <button type="button" class="notice-link" data-open-check><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>입점 심사 체크리스트 3줄</button>
     </div>
   </div>
 
-  <!-- ───── Banner zone ───── -->
-  <section class="banner-zone" id="bannerZone" aria-label="추천 채널 와이드 배너">
-    <h2 class="sr-only">추천 채널 · 배너 광고 입점 예시</h2>
+  <!-- ───── v4.1 운영팀 보유 채널 6종 (디렉터리형 · 공식/자사 · 억지 별점·순위표 없음) ───── -->
+  <section class="owned-sec" id="ownedSec" aria-labelledby="ownedTitle">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="eyebrow"><span class="dot"></span>OWNED CHANNELS · 1주 차 보유 채널</span>
+        <h2 id="ownedTitle"><span id="ownedTitleText">운영팀 보유 채널 6종</span> <span class="sec-count" id="ownedCount">6</span></h2>
+      </div>
+      <div class="sec-side">
+        <span class="legend" aria-label="배지 안내"><span class="own-badge">공식/자사</span>운영팀이 직접 운영하는 보유 채널(광고 아님) · 카테고리별 점수·별점 없음</span>
+      </div>
+    </div>
+    <p class="owned-statement" role="note">
+      <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+      <span><b>공식/자사</b> 표기 항목은 운영팀 보유 채널이며, 자연 순위·광고 영역과 명확히 분리합니다. 외부 채널이 충분히 모인 뒤 점수형 랭킹을 공개합니다.</span>
+    </p>
+    <div class="owned-grid" id="ownedGrid"></div>
+  </section>
+
+  <!-- ───── Banner zone (외부 추천 채널 · 준비중 · 광고 슬롯) ───── -->
+  <section class="banner-zone" id="bannerZone" aria-labelledby="featuredTitle">
+    <div class="zone-head">
+      <span class="eyebrow"><span class="dot"></span>FEATURED · 외부 추천 채널 · 입점 슬롯</span>
+      <h2 id="featuredTitle">외부 추천 채널 · 광고 슬롯</h2>
+    </div>
     <div class="banner-group full" id="fullBanners"></div>
     <div class="banner-group half" id="halfBanners"></div>
     <div class="banner-group half" id="slotBanners"></div>
@@ -947,10 +1062,10 @@
 
   <!-- ───── Ranking boxes ───── -->
   <section class="rank-sec" id="rankSec" aria-labelledby="rankTitle">
-    <div class="sec-head">
-      <div class="sec-title">
-        <span class="eyebrow"><span class="dot"></span>RANKING · 카테고리별 1~10위</span>
-        <h2 id="rankTitle"><span id="rankTitleText">카테고리 랭킹 1~10위</span> <span class="sec-count" id="rankCount">50</span></h2>
+    <div class="sec-head" id="rankHead">
+      <div class="sec-title" id="rankTitleWrap">
+        <span class="eyebrow"><span class="dot"></span>DIRECTORY · 카테고리별 공식 사이트</span>
+        <h2 id="rankTitle"><span id="rankTitleText">카테고리별 공식 사이트 10선</span> <span class="sec-count" id="rankCount">50</span></h2>
       </div>
       <div class="sec-side">
         <span class="legend" aria-label="배지 안내"><span class="src-badge src-official">공식·자연</span>공식 사이트·자체 채널(비광고) <span class="src-badge src-ad">광고</span>유료 배너·상단 고정·독점 슬롯</span>
@@ -964,25 +1079,37 @@
       <div class="box-soon-main">
         <span class="box-soon-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
         <div>
-          <h3 id="boxEmptyTitle">이 카테고리 랭킹 박스는 아직 준비 중입니다</h3>
-          <p>첫 번째 입점사 모집 중 · 합법성 심사 통과 채널만 1~10위 슬롯에 게재됩니다.</p>
+          <h3 id="boxEmptyTitle">이 카테고리 공식 사이트 목록은 아직 준비 중입니다</h3>
+          <p>외부 공식 사이트 입점 모집 중 · 합법성 심사 통과 채널만 10선에 게재됩니다.</p>
         </div>
       </div>
-      <button type="button" class="btn-ghost" data-open-modal data-slot="랭킹 박스 [입점] — 첫 입점사 모집">입점 문의</button>
+      <button type="button" class="btn-ghost" data-open-modal data-slot="카테고리 박스 [입점] — 첫 입점사 모집">입점 문의</button>
     </div>
 
     <div class="empty" id="empty" hidden>
       <div class="empty-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></div>
-      <h3>조건에 맞는 배너·사이트가 없습니다</h3>
+      <h3>조건에 맞는 보유 채널·배너·사이트가 없습니다</h3>
       <p>다른 키워드로 검색하거나 카테고리를 ‘전체’로 바꿔 보세요.</p>
       <button type="button" class="btn-ghost" id="emptyReset">검색 · 필터 초기화</button>
     </div>
 
     <p class="grid-note">
       <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
-      <span>‘공식·자연’은 공식 사이트·자체 채널(비광고), ‘광고’는 유료 배너·상단 고정·독점 배너 슬롯입니다. ‘[배너 광고 입점 예시]’와 ‘입점’ 버튼은 레이아웃·수익화 시연용이며 실제 광고주가 아닙니다. 모든 외부 링크는 새 창에서 열리며, 순위는 카테고리별 인지도 기준 예시 배열입니다. 최종 확인일: 2027-01-01. 배너 클릭 수는 서버 전송 없이 이 브라우저(localStorage)에만 익명 카운트로 저장됩니다.</span>
+      <span>‘공식/자사’는 운영팀이 직접 운영하는 보유 채널(광고 아님), ‘공식·자연’은 광고·제휴와 무관한 외부 공식 사이트·채널, ‘광고’는 유료 배너·상단 고정·독점 배너 슬롯입니다. ‘[배너 광고 입점 예시]’와 ‘입점’ 버튼은 레이아웃·수익화 시연용이며 실제 광고주가 아닙니다. 모든 외부 링크는 새 창에서 열리며, 공식 사이트 10선의 순서는 카테고리별 인지도 기준 예시 배열(점수형 평가 아님)입니다. 외부 채널이 충분히 모인 뒤 점수형 랭킹을 공개합니다. 최종 확인일: 2027-01-02. 배너·보유 채널 클릭 수는 서버 전송 없이 이 브라우저(localStorage)에만 익명 카운트로 저장됩니다.</span>
     </p>
     <span class="sr-only" id="liveCount" aria-live="polite"></span>
+  </section>
+
+  <!-- ───── v4.1 사기 제보 안내 (오픈형 자유 게시판 아님 · 접수 → 검수 → 익명 패턴만 게시) ───── -->
+  <section class="rep-policy" id="reportPolicy" aria-labelledby="repPolicyTitle">
+    <div class="rp-main">
+      <span class="rp-ic" aria-hidden="true"><svg class="ic"><use href="#i-flag"/></svg></span>
+      <div>
+        <h2 id="repPolicyTitle">사기 제보 · 안전한 접수 안내</h2>
+        <p>오픈형 자유 게시판을 운영하지 않습니다. <b>특정 업체 실명·허위 제보로 인한 분쟁 방지를 위해 제보 접수 → 관리자 검수 후 익명 패턴 사례만 게시</b>합니다.</p>
+      </div>
+    </div>
+    <button type="button" class="btn-ghost rp-btn" data-report="사기 의심·피해 제보"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>사기 제보 접수</button>
   </section>
 </main>
 
@@ -1002,11 +1129,11 @@
       </div>
     </div>
     <div class="foot-meta">
-      <span class="verified-chip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>최종 확인일: 2027-01-01</span>
+      <span class="verified-chip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>최종 확인일: 2027-01-02</span>
       <span class="foot-domain">모두판(MODUPAN) · 합법 재테크·부업·꿀템 공식 허브</span>
     </div>
-    <p class="legal">모두판(MODUPAN)은 공개된 합법 채널과 공식 사이트만 모아 정리한 큐레이션 디렉토리입니다. ‘광고’ 배지가 붙은 슬롯(유료 배너·상단 고정·독점 배너)은 광고이며, ‘공식·자연’은 광고·제휴와 무관한 공식 사이트·자체 채널입니다. 불법 도박·성인·레플리카·토렌트·종목 리딩방(유사투자자문)은 어떤 조건으로도 등록하지 않으며, 외부 채널·사이트 이용과 투자·구매 결과에 대한 책임은 각 이용자와 해당 채널에 있습니다.</p>
-    <p class="foot-note">‘[배너 광고 입점 예시]’ 슬롯과 ‘입점’ 버튼은 레이아웃·수익화 시연용이며 실제 광고주가 아닙니다. ‘생활비·통신·이사 비교(자체 준비중)’는 특정 업체와 공식 제휴가 아닌 자체 기획 비교·중개 서비스 예정 슬롯입니다. 공공기관·공식 사이트는 광고·제휴와 무관한 공개 안내 목적으로만 수록합니다. 최종 확인일: 2027-01-01. 모든 외부 링크는 새 창에서 열립니다.</p>
+    <p class="legal">모두판(MODUPAN)은 공개된 합법 채널과 공식 사이트만 모아 정리한 큐레이션 디렉토리입니다. ‘공식/자사’는 운영팀이 직접 운영하는 보유 채널(광고 아님)이며 자연 순위·광고 영역과 분리해 표시합니다. ‘광고’ 배지가 붙은 슬롯(유료 배너·상단 고정·독점 배너)은 광고이며, ‘공식·자연’은 광고·제휴와 무관한 외부 공식 사이트·채널입니다. 불법 도박·성인·레플리카·토렌트·종목 리딩방(유사투자자문)은 어떤 조건으로도 등록하지 않으며, 외부 채널·사이트 이용과 투자·구매 결과에 대한 책임은 각 이용자와 해당 채널에 있습니다.</p>
+    <p class="foot-note">‘[배너 광고 입점 예시]’ 슬롯과 ‘입점’ 버튼은 레이아웃·수익화 시연용이며 실제 광고주가 아닙니다. ‘생활비·통신·이사 비교(자체 준비중)’는 특정 업체와 공식 제휴가 아닌 자체 기획 비교·중개 서비스 예정 슬롯입니다. 공공기관·공식 사이트는 광고·제휴와 무관한 공개 안내 목적으로만 수록합니다. 사기 제보는 오픈형 자유 게시판 없이 제보 접수 → 관리자 검수 후 익명 패턴 사례만 게시합니다. 최종 확인일: 2027-01-02. 모든 외부 링크는 새 창에서 열립니다.</p>
     <p class="copy">© 2027 MODUPAN · All rights reserved.</p>
   </div>
 </footer>
@@ -1025,10 +1152,10 @@
         <span class="tier-badge">FREE · 무료 등록</span>
         <h4>무료 등록</h4>
         <div class="price">0원</div>
-        <p>합법성 심사 통과 후 카테고리 랭킹(1~10위)에 기본 노출 · <b>공식·자연</b> 배지</p>
+        <p>합법성 심사 통과 후 카테고리 박스(10선)에 기본 노출 · <b>공식·자연</b> 배지</p>
         <ul>
           <li>공개 링크 · 합법 채널</li>
-          <li>카테고리 랭킹 박스 게재</li>
+          <li>카테고리 박스 게재</li>
           <li>검색 · 카테고리 필터 노출</li>
         </ul>
       </div>
@@ -1036,10 +1163,10 @@
         <span class="tier-badge">FIXED · 상단 고정 유료</span>
         <h4>상단 고정 유료</h4>
         <div class="price">미팅 확정 전 · 협의</div>
-        <p>카테고리 랭킹 박스 <b>상단 고정 슬롯</b> + <b>광고</b> 배지 명시</p>
+        <p>카테고리 박스 <b>상단 고정 슬롯</b> + <b>광고</b> 배지 명시</p>
         <ul>
           <li>5개 카테고리 박스 중 선택</li>
-          <li>1~10위 중 상단 고정 배치</li>
+          <li>10선 중 상단 고정 배치</li>
           <li>‘광고’ 표기로 광고임을 명확히</li>
         </ul>
       </div>
@@ -1112,9 +1239,10 @@
 <div class="modal-overlay" id="reportModal" hidden>
   <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
     <button type="button" class="modal-x" data-close-modal aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
-    <span class="eyebrow"><span class="dot"></span>REPORT · 변질·오류 신고</span>
-    <h3 id="reportTitle">변질·오류 신고</h3>
-    <p class="modal-sub">링크가 깨졌거나 정보가 변질·오류라면 알려 주세요. 접수 내용은 서버로 전송되지 않고 이 브라우저에만 임시 저장되며, 정식 오픈 후 운영 창구에서 확인합니다.</p>
+    <span class="eyebrow"><span class="dot"></span>REPORT · 변질·오류 · 사기 제보</span>
+    <h3 id="reportTitle">변질·오류 · 사기 제보</h3>
+    <p class="modal-sub">링크가 깨졌거나 정보가 변질·오류, 또는 사기 의심 사례가 있다면 알려 주세요. 접수 내용은 서버로 전송되지 않고 이 브라우저에만 임시 저장되며, 정식 오픈 후 운영 창구에서 확인합니다.</p>
+    <p class="rep-policy-line"><b>오픈형 자유 게시판이 아닙니다.</b> 특정 업체 실명·허위 제보로 인한 분쟁 방지를 위해 제보 접수 → 관리자 검수 후 익명 패턴 사례만 게시합니다.</p>
     <p class="modal-ctx" id="reportCtx" hidden><span class="dot"></span><span>신고 대상</span><b id="reportCtxText"></b></p>
 
     <fieldset class="rep-field">
@@ -1123,6 +1251,7 @@
         <label class="rep-radio is-on"><input type="radio" name="repReason" value="링크 깨짐·접속 불가" checked><span>링크 깨짐·접속 불가</span></label>
         <label class="rep-radio"><input type="radio" name="repReason" value="정보 변질·오류"><span>정보 변질·오류</span></label>
         <label class="rep-radio"><input type="radio" name="repReason" value="불법·광고 의심"><span>불법·광고 의심</span></label>
+        <label class="rep-radio"><input type="radio" name="repReason" value="사기 의심·피해 제보"><span>사기 의심·피해 제보</span></label>
         <label class="rep-radio"><input type="radio" name="repReason" value="기타"><span>기타</span></label>
       </div>
     </fieldset>
@@ -1199,6 +1328,8 @@
     {k:'crypto',   label:'크립토·시황'},
     {k:'tax',      label:'정부지원·세금'},
     {k:'hotdeal',  label:'핫딜·생활'},
+    {k:'webtoon',  label:'사기 예방·웹툰'},
+    {k:'digital',  label:'부업·디지털 상품'},
     {k:'ai',       label:'AI·생산성'},
     {k:'study',    label:'자격증·공부'}
   ];
@@ -1215,46 +1346,73 @@
     {cc:'DE', city:'프랑크푸르트', tz:'Europe/Berlin'}
   ];
 
+  /* ───────── v4.1 운영팀 보유 채널 6종 (디렉터리형 · 공식/자사 · 점수·별점 없음) ─────────
+     v4에서 배너로 노출하던 자사 채널(최저가레이더·결·살림·먹방·BRIAN'S NOTE·솔라밸류)을
+     하나의 '보유 채널 6종' 디렉터리로 통합·업그레이드하고, 《나락 주식회사》와 전자책·자료실 2종을 새로 넣음.
+     links[].href 는 2027-01-02 직접 HTTP 확인(200)한 실제 URL만 사용 — 가짜 URL 0건.            */
+  var CHECK_DATE = '2027-01-02';
+  var OWNED = [
+    {id:'note', theme:'note', icon:'i-pen', cat:'재테크 정보', cats:['blog','tax','ai'],
+     title:"BRIAN'S NOTE", desc:'8년 차 VC의 투자·세금·지원금 실전 기록', where:'@brians.note',
+     links:[
+       {label:'티스토리', href:'https://briansnote.tistory.com/'},
+       {label:'네이버 블로그', href:'https://blog.naver.com/fallloves'},
+       {label:'스레드', href:'https://www.threads.com/@brians.note'}
+     ],
+     kw:'브라이언스 노트 재테크 투자 세금 지원금 절세 정부지원금 블로그 티스토리 스레드 네이버 VC 정책 AI'},
+
+    {id:'radar', theme:'radar', icon:'i-plane', cat:'꿀템·핫딜', cats:['telegram','youtube','hotdeal'],
+     title:'최저가레이더', desc:'텔레그램 실시간 핫딜 + 살림·먹방 꿀템 허브', where:'@PriceRadarKR',
+     links:[
+       {label:'텔레그램', href:'https://t.me/PriceRadarKR'},
+       {label:'살림꿀템 허브', href:'https://briankim88888-pixel.github.io/salim/'},
+       {label:'먹방꿀템 허브', href:'https://briankim88888-pixel.github.io/mukbang/'}
+     ],
+     kw:'쿠팡 핫딜 최저가 특가 할인 텔레그램 살림꿀템 먹방꿀템 실험실 쇼츠 허브 PriceRadarKR'},
+
+    {id:'narak', theme:'narak', icon:'i-pen', cat:'사기 예방·웹툰', cats:['webtoon'],
+     title:'《나락 주식회사》', desc:'사기 구조를 해부하는 블랙코미디 웹툰', where:'comic.naver.com',
+     links:[
+       {label:'네이버웹툰 도전만화', href:'https://comic.naver.com/challenge/list?titleId=859918'},
+       {label:'래피드 완결 합본', href:'https://www.latpeed.com/products/rU89_'}
+     ],
+     kw:'나락 주식회사 웹툰 사기 예방 토토 카지노 보이스피싱 피싱 블랙코미디 네이버 도전만화 래피드'},
+
+    {id:'solar', theme:'solar', icon:'i-sun', cat:'생활 서비스', cats:['hotdeal'],
+     title:'다산 솔라밸류', desc:'공장·창고 지붕 태양광 설치 가능성·수익성 사전검토', where:'solarvalue.co.kr',
+     links:[
+       {label:'사전검토 문의', href:'https://www.solarvalue.co.kr/inquiry'},
+       {label:'솔라밸류 홈', href:'https://www.solarvalue.co.kr/'}
+     ],
+     kw:'태양광 설치 보조금 솔라밸류 다산신재생에너지 사전검토 수익성 상담 공장 창고 지붕'},
+
+    {id:'gyeol', theme:'gyeol', icon:'i-sparkle', cat:'생활 서비스', cats:['hotdeal'],
+     title:'결(GYEOL)', desc:'사주·궁합 서비스 — 만세력 기반 무료 사주 맛보기', where:'gyeolunse.com',
+     links:[
+       {label:'결(GYEOL) 바로가기', href:'https://gyeolunse.com/'}
+     ],
+     kw:'사주 궁합 신년운세 운세 토정비결 만세력 무료 결 GYEOL'},
+
+    {id:'books', theme:'books', icon:'i-receipt', cat:'부업·디지털 상품', cats:['digital','ai'],
+     title:"BRIAN'S NOTE 전자책·자료실", desc:'《나락 주식회사》 완결 합본 · AI 팀 세팅집 스탠다드·디럭스', where:'latpeed.com',
+     links:[
+       {label:'나락 주식회사 합본', href:'https://www.latpeed.com/products/rU89_'},
+       {label:'AI 팀 스탠다드', href:'https://www.latpeed.com/products/kIfe1'},
+       {label:'AI 팀 디럭스', href:'https://www.latpeed.com/products/p8A1o'}
+     ],
+     kw:'전자책 자료실 부업 디지털 상품 PDF AI 팀 멀티채널 세팅집 스탠다드 디럭스 래피드 나락 주식회사'}
+  ];
+
   /* ───────── Banner data (group: full | half | slot) ─────────
-     kind: 'official' = 공식 사이트·자체 채널(비광고 → '공식·자연' 배지)
+     v4.1: 자사 보유 채널 6종은 위 OWNED 디렉터리로 통합 → 배너존에는 외부 추천 채널·준비중 슬롯·광고 슬롯만 남김.
+     kind: 'official' = 외부 공식 채널(비광고 → '공식·자연' 배지)
            'ad'       = 유료 배너·슬롯(→ '광고' 배지)                      */
   var BANNERS = [
-    /* 1열 풀배너 (3) */
-    {id:'radar', group:'full', kind:'official', theme:'radar', badge:'텔레그램 직행', badgeIcon:'i-plane', icon:'i-plane', wm:'i-plane',
-     handle:'@PriceRadarKR', title:'최저가레이더', sub:'매일 아침 <b>40%+ 특가 3종</b> 직배송', cta:'텔레그램 입장',
-     href:'https://t.me/PriceRadarKR', cats:['telegram','hotdeal'],
-     kw:'쿠팡 핫딜 최저가 특가 할인 텔레그램 가격 레이더 PriceRadarKR'},
-
-    {id:'gyeol', group:'full', kind:'official', theme:'gyeol', badge:'무료 웹앱', badgeIcon:'i-sparkle', icon:'i-sparkle', wm:'i-sparkle',
-     handle:'gyeolunse.com', title:'결 (GYEOL) 2027 신년운세', sub:'KASI 만세력 기반 <b>1분 무료 사주</b> 맛보기', cta:'무료 맛보기',
-     href:'https://gyeolunse.com', cats:['hotdeal'],
-     kw:'사주 궁합 신년운세 운세 토정비결 만세력 무료 결 GYEOL 2027'},
-
+    /* 1열 풀배너 — 외부 추천 채널 (공식·자연) */
     {id:'orba', group:'full', kind:'official', theme:'orba', badge:'유튜브 직행', badgeIcon:'i-play', icon:'i-play', wm:'i-play',
      handle:'@ohrbaTV_trading', title:'오르바TV', sub:'한국인 최초 비트멕스 인터뷰 · <b>실전 매매 원칙</b>', cta:'유튜브 채널',
      href:'https://www.youtube.com/@ohrbaTV_trading', cats:['youtube','invest'],
      kw:'트레이딩 비트코인 비트멕스 리스크 관리 유튜브 오르바TV 매매'},
-
-    /* 2열 와이드 배너 (3 + 준비중 wide 1 = 2행 × 2열) */
-    {id:'salim', group:'half', kind:'official', theme:'salim', badge:'유튜브 직행', badgeIcon:'i-play', icon:'i-home', wm:'i-home',
-     handle:'YouTube · Hub', title:'살림꿀템실험실', sub:'주방·욕실·수납 <b>쿠팡 실사 TOP3</b>', cta:'유튜브·허브',
-     href:'https://briankim88888-pixel.github.io/salim/', cats:['youtube','hotdeal'],
-     kw:'쿠팡 살림 주방 욕실 수납 청소 생활용품 쇼츠 꿀템'},
-
-    {id:'mukbang', group:'half', kind:'official', theme:'mukbang', badge:'유튜브 직행', badgeIcon:'i-play', icon:'i-food', wm:'i-food',
-     handle:'YouTube · Hub', title:'먹방꿀템실험실', sub:'야식·간식 <b>쿠팡 꿀템 TOP3</b>', cta:'유튜브·허브',
-     href:'https://briankim88888-pixel.github.io/mukbang/', cats:['youtube','hotdeal'],
-     kw:'먹방 간식 야식 냉동식품 쿠팡 쇼츠 꿀템'},
-
-    {id:'note', group:'half', kind:'official', theme:'note', badge:'블로그 직행', badgeIcon:'i-pen', icon:'i-pen', wm:'i-pen',
-     handle:'briansnote.tistory.com', title:"BRIAN'S NOTE", sub:'2027 <b>정부지원금·세금·AI</b> 실전 리포트', cta:'티스토리 보기',
-     href:'https://briansnote.tistory.com', cats:['blog','tax','ai'],
-     kw:'블로그 정책 재테크 세금 AI 정부지원금 지원금 티스토리 브라이언스 노트'},
-
-    {id:'solar', group:'half', kind:'official', theme:'solar', badge:'연결 준비중', badgeIcon:'i-clock', icon:'i-sun', wm:'i-sun',
-     handle:'태양광 사전검토', title:'다산 솔라밸류', sub:'태양광 설치 <b>사전검토</b> · 수익성 시뮬레이션', cta:'입점·연결 준비중',
-     href:null, mode:'pending', cats:['tax'],
-     kw:'태양광 설치 보조금 솔라밸류 태양광 상담 수익성 사전검토'},
 
     /* 2열 폭 전체를 쓰는 준비중 슬롯 (자체 서비스 · 자체 준비중) */
     {id:'compare', group:'half', wide:true, kind:'official', theme:'compare', badge:'자체 준비중', badgeIcon:'i-clock', badge2:'자체 서비스 예정', icon:'i-compare', wm:'i-compare',
@@ -1376,6 +1534,12 @@
       .concat((b.chips || [])).concat((b.cats || []).map(function(k){ return TAB_LABEL[k]; }))
       .join(' ').toLowerCase();
   });
+  OWNED.forEach(function(o){
+    o._search = [o.title, o.desc || '', o.cat || '', o.where || '', o.kw || '']
+      .concat((o.links || []).map(function(l){ return l.label; }))
+      .concat((o.cats || []).map(function(k){ return TAB_LABEL[k]; }))
+      .join(' ').toLowerCase();
+  });
   BOXES.forEach(function(box){
     box._titleSearch = [box.title, box.kw || ''].concat(box.cats.map(function(k){ return TAB_LABEL[k]; })).join(' ').toLowerCase();
     box.items.forEach(function(it){
@@ -1441,6 +1605,36 @@
   halfEl.innerHTML = BANNERS.filter(function(b){ return b.group === 'half'; }).map(bannerHTML).join('');
   slotEl.innerHTML = BANNERS.filter(function(b){ return b.group === 'slot'; }).map(bannerHTML).join('');
 
+  /* ───────── Build owned channel directory (v4.1 · 보유 채널 6종 · 디렉터리형) ─────────
+     각 카드 = 공식/자사 배지 + 카테고리 태그 + 최종 확인일(2027-01-02) + 한 줄 설명 + 검증된 실제 URL 링크.
+     별점·순위표 없음 — 외부 채널이 모이면 점수형 랭킹은 별도 공개. */
+  function ownedHTML(o){
+    var links = (o.links || []).map(function(l){
+      return '<a class="own-link" href="' + esc(l.href) + '" target="_blank" rel="noopener noreferrer" data-own-link="' + esc(o.id) + '" aria-label="' + esc(o.title + ' — ' + l.label + ' (새 창)') + '">' + esc(l.label) + svgIcon('i-arrow') + '</a>';
+    }).join('');
+    return '<article class="own-card o-' + o.theme + '" data-owned="' + esc(o.id) + '" data-kind="owned" data-cats="' + esc(o.cats.join(' ')) + '">' +
+      '<div class="own-top">' +
+        '<span class="own-badge">공식/자사</span>' +
+        '<span class="own-cat">' + esc(o.cat) + '</span>' +
+        '<span class="verified-chip own-date" title="이 채널의 링크·정보를 마지막으로 확인한 날짜">' + svgIcon('i-check') + '최종 확인일: ' + esc(CHECK_DATE) + '</span>' +
+      '</div>' +
+      '<div class="own-head">' +
+        '<span class="own-orb" aria-hidden="true">' + svgIcon(o.icon) + '</span>' +
+        '<h3 class="own-title">' + esc(o.title) + '</h3>' +
+      '</div>' +
+      '<p class="own-desc">' + esc(o.desc) + '</p>' +
+      '<div class="own-links">' + links + '</div>' +
+      '<div class="own-foot">' +
+        '<span class="own-where"><i aria-hidden="true"></i>' + esc(o.where) + '</span>' +
+        '<button type="button" class="own-report" data-report="' + esc(o.title) + '" aria-label="' + esc(o.title + ' 변질·오류 신고') + '">' + svgIcon('i-flag') + '변질·오류 신고</button>' +
+      '</div>' +
+    '</article>';
+  }
+  var ownedGrid = document.getElementById('ownedGrid');
+  var ownedSec = document.getElementById('ownedSec');
+  var ownedCount = document.getElementById('ownedCount');
+  ownedGrid.innerHTML = OWNED.map(ownedHTML).join('');
+
   /* ───────── Build ranking boxes ───────── */
   function boxHTML(box){
     var style = '--bacc:' + box.acc + ';--bacc-bg:' + hexA(box.acc, .10) + ';--bacc-line:' + hexA(box.acc, .30) + ';';
@@ -1450,7 +1644,7 @@
       var medal = rank <= 3 ? '<span class="rk-m" aria-hidden="true">' + MEDALS[rank - 1] + '</span>' : '';
       var adTag = it.ad ? '<span class="item-ad">광고</span>' : '';
       return '<li>' +
-        '<a class="rlink" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" data-item data-search="' + esc(it._search) + '" title="' + esc(it.name + ' — ' + (it.kw || '')) + '" aria-label="' + esc(rank + '위 ' + it.name + (it.ad ? ' (광고)' : '')) + '">' +
+        '<a class="rlink" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" data-item data-search="' + esc(it._search) + '" title="' + esc(it.name + ' — ' + (it.kw || '')) + '" aria-label="' + esc(rank + '번 ' + it.name + (it.ad ? ' (광고)' : '')) + '">' +
           '<span class="rk ' + rkCls + '" aria-hidden="true">' + medal + '<span>' + rank + '</span></span>' +
           '<span class="rname">' + esc(it.name) + '</span>' +
           adTag +
@@ -1462,11 +1656,11 @@
     var boxAd = box.kind === 'ad';
     var foot = '<div class="box-foot">' +
       '<span class="src-badge ' + (boxAd ? 'src-ad' : 'src-official') + '">' + (boxAd ? '광고' : '공식·자연') + '</span>' +
-      '<button type="button" class="box-report" data-report="' + esc(box.title + ' 랭킹 박스') + '" aria-label="' + esc(box.title + ' 랭킹 박스 변질·오류 신고') + '">' + svgIcon('i-flag') + '변질·오류 신고</button>' +
+      '<button type="button" class="box-report" data-report="' + esc(box.title + ' 카테고리 박스') + '" aria-label="' + esc(box.title + ' 카테고리 박스 변질·오류 신고') + '">' + svgIcon('i-flag') + '변질·오류 신고</button>' +
     '</div>';
 
     return '<div class="box" data-box="' + box.id + '" style="' + style + '">' +
-      '<button type="button" class="btn-join" data-open-modal data-slot="' + esc(box.title + ' 랭킹 박스 상단 [입점]') + '" aria-label="' + esc(box.title + ' 랭킹 박스 입점 문의') + '">입점</button>' +
+      '<button type="button" class="btn-join" data-open-modal data-slot="' + esc(box.title + ' 카테고리 박스 상단 [입점]') + '" aria-label="' + esc(box.title + ' 카테고리 박스 입점 문의') + '">입점</button>' +
       '<div class="box-head">' +
         '<span class="box-ic">' + svgIcon(box.icon) + '</span>' +
         '<h3>' + esc(box.title) + '</h3>' +
@@ -1482,6 +1676,7 @@
   /* ───────── Tabs (실제 항목이 있는 카테고리만 노출) ───────── */
   function rawTabCount(k){
     var n = 0;
+    OWNED.forEach(function(o){ if (o.cats.indexOf(k) !== -1) n++; });
     BANNERS.forEach(function(b){ if (b.group !== 'slot' && b.cats.indexOf(k) !== -1) n++; });
     BOXES.forEach(function(box){ if (box.cats.indexOf(k) !== -1) n += box.items.length; });
     return n;
@@ -1510,9 +1705,14 @@
   var modalCtxText = document.getElementById('modalCtxText');
   var reportModal = document.getElementById('reportModal');
   var checkModal = document.getElementById('checkModal');
+  var rankTitleWrap = document.getElementById('rankTitleWrap');
 
   var state = {cat:'all', q:''};
 
+  var ownedEls = {};
+  OWNED.forEach(function(o){
+    ownedEls[o.id] = document.querySelector('[data-owned="' + o.id + '"]');
+  });
   var bannerEls = {};
   BANNERS.forEach(function(b){
     bannerEls[b.id] = document.querySelector('[data-banner="' + b.id + '"]');
@@ -1532,6 +1732,10 @@
     if (tab !== 'all' && b.cats.indexOf(tab) === -1) return false;
     return tokens.every(function(t){ return b._search.indexOf(t) !== -1; });
   }
+  function ownedHits(o, tab, tokens){
+    if (tab !== 'all' && o.cats.indexOf(tab) === -1) return false;
+    return tokens.every(function(t){ return o._search.indexOf(t) !== -1; });
+  }
   function boxHits(box, tab, tokens){
     if (tab !== 'all' && box.cats.indexOf(tab) === -1) return {show:false, count:0, all:false, hits:[]};
     if (!tokens.length) return {show:true, count:box.items.length, all:true};
@@ -1550,7 +1754,16 @@
     var tokens = tokensOf(state.q);
     var cat = state.cat;
 
-    var visBannerCount = 0, visLinkCount = 0, visBoxCount = 0;
+    var visBannerCount = 0, visLinkCount = 0, visBoxCount = 0, visOwnedCount = 0;
+
+    /* owned channels (v4.1 보유 채널 6종 · 공식/자사) */
+    OWNED.forEach(function(o){
+      var show = ownedHits(o, cat, tokens);
+      ownedEls[o.id].hidden = !show;
+      if (show) visOwnedCount++;
+    });
+    ownedSec.hidden = visOwnedCount === 0;
+    ownedCount.textContent = visOwnedCount;
 
     /* banners (non-slot) */
     BANNERS.forEach(function(b){
@@ -1592,19 +1805,21 @@
     var showSoon = tokens.length === 0 && cat !== 'all' && visBoxCount === 0;
     boxEmpty.hidden = !showSoon;
     if (showSoon) {
-      boxEmptyTitle.textContent = '‘' + TAB_LABEL[cat] + '’ 랭킹 박스는 아직 준비 중입니다';
+      boxEmptyTitle.textContent = '‘' + TAB_LABEL[cat] + '’ 공식 사이트 10선은 아직 준비 중입니다';
     }
 
     /* empty state */
-    var nothing = tokens.length > 0 && visBannerCount === 0 && visLinkCount === 0;
+    var nothing = tokens.length > 0 && visBannerCount === 0 && visOwnedCount === 0 && visLinkCount === 0;
     emptyEl.hidden = !nothing;
     rankGrid.hidden = visBoxCount === 0;
+    rankTitleWrap.hidden = tokens.length > 0 && visBoxCount === 0;
     if (nothing) boxEmpty.hidden = true;
 
     /* tab counts & active state */
     tabEls.forEach(function(tabEl){
       var k = tabEl.dataset.cat;
       var n = 0;
+      OWNED.forEach(function(o){ if (ownedHits(o, k, tokens)) n++; });
       BANNERS.forEach(function(b){ if (bannerHits(b, k, tokens)) n++; });
       BOXES.forEach(function(box){ n += boxHits(box, k, tokens).count; });
       tabEl.querySelector('.cnt').textContent = n;
@@ -1617,8 +1832,8 @@
     var qLabel = state.q.trim();
     var titleText;
     if (qLabel) titleText = '‘' + qLabel + '’ 검색 결과' + (cat !== 'all' ? ' · ' + TAB_LABEL[cat] : '');
-    else if (cat !== 'all') titleText = TAB_LABEL[cat] + ' 랭킹 1~10위';
-    else titleText = '카테고리 랭킹 1~10위';
+    else if (cat !== 'all') titleText = TAB_LABEL[cat] + ' 공식 사이트 10선';
+    else titleText = '카테고리별 공식 사이트 10선';
     rankTitleText.textContent = titleText;
     rankCount.textContent = visLinkCount;
 
@@ -1628,7 +1843,7 @@
     resetBtn.hidden = !(qLabel || cat !== 'all');
 
     /* live region */
-    liveCount.textContent = titleText + ' · 사이트 ' + visLinkCount + '개, 배너 ' + visBannerCount + '개';
+    liveCount.textContent = titleText + ' · 보유 채널 ' + visOwnedCount + '개, 사이트 ' + visLinkCount + '개, 배너 ' + visBannerCount + '개';
   }
 
   function resetAll(){
@@ -1730,6 +1945,11 @@
     reportCtxText.textContent = target || '사이트 전체';
     reportCtx.hidden = !target;
     resetReportForm();
+    /* '사기 제보 접수' 버튼으로 열면 사유를 '사기 의심·피해 제보'로 미리 선택 */
+    if (target && target.indexOf('사기') !== -1) {
+      var fraudRadio = reportModal.querySelector('input[name="repReason"][value="사기 의심·피해 제보"]');
+      if (fraudRadio) { fraudRadio.checked = true; syncReasonUI(); }
+    }
     window.MODUPAN_TRACK('report_open', {target: target || ''});
     openModalEl(reportModal, trigger);
   }
@@ -1747,7 +1967,7 @@
       localStorage.setItem('modupan-reports-v1', JSON.stringify(arr));
     } catch(e){}
     window.MODUPAN_TRACK('report_submit', {target: entry.target, reason: entry.reason});
-    reportDone.textContent = '신고가 접수되었습니다 — 이 브라우저에만 임시 저장됐고 서버 전송은 없습니다. 정식 오픈 후 운영 창구에서 확인해 주세요.';
+    reportDone.textContent = '신고가 접수되었습니다 — 이 브라우저에만 임시 저장됐고 서버 전송은 없습니다. 정식 오픈 후 운영 창구에서 확인하며, 사기 제보는 관리자 검수 후 익명 패턴 사례만 게시됩니다.';
     reportDone.hidden = false;
     reportSubmit.textContent = '접수 완료';
     reportSubmit.disabled = true;
@@ -1781,6 +2001,19 @@
     try { localStorage.setItem(CLICK_KEY, JSON.stringify(counts)); } catch(err){}
     var titleEl = bn.querySelector('.b-title');
     window.MODUPAN_TRACK('banner_click', { id: id, title: titleEl ? titleEl.textContent : '', href: a.getAttribute('href') || '' });
+  });
+
+  /* 보유 채널(공식/자사) 링크 클릭 측정 — v4.1 */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a.own-link');
+    if (!a) return;
+    var card = a.closest('[data-owned]');
+    if (!card) return;
+    var oid = card.getAttribute('data-owned');
+    var counts = window.MODUPAN_CLICKS();
+    counts['owned:' + oid] = (counts['owned:' + oid] || 0) + 1;
+    try { localStorage.setItem(CLICK_KEY, JSON.stringify(counts)); } catch(err){}
+    window.MODUPAN_TRACK('owned_click', { id: oid, label: a.textContent.trim(), href: a.getAttribute('href') || '' });
   });
 
   /* ───────── Keyboard ───────── */
