@@ -28,7 +28,10 @@
 </script>
 <!--
   ════════════════════════════════════════════════════════════════════════
-  모두판 (MODUPAN) v4.1 — 단일 파일 (외부 CDN · 외부 폰트 · 트래커 0건) · 1주 차 보유 채널 6종(공식/자사)
+  모두판 (MODUPAN) v4.2 — 단일 파일 (외부 CDN · 외부 폰트 · 트래커 0건) · Phase 1 정식 오픈 보완
+  · 실입력 입점 문의·사기 제보 폼(서버 저장 없음 → 이메일/텔레그램 직접 전달) · 이용약관/개인정보처리방침/면책 고지 모달
+  · 푸터 운영 주체 VEIL PARTNERS · 공식 이메일 briankim88888@gmail.com · 텔레그램 @BX7749
+  · 반응형 패치: 모바일 배지 범례 wrap · 탭 2줄/스크롤 힌트 · 세계 시계 2열 그리드 · 모달 max-height 85dvh + 내부 스크롤 · 테마 전환 transition 통일
   ════════════════════════════════════════════════════════════════════════
   [로고 — 앰버 골드 시바 가로형 (브라이언님 최종 확정 = 3번)]
   1) 원본: downloads/modupan-logo-v3/logo_3_gold_shiba_transparent.png (894×396 RGBA)
@@ -223,7 +226,7 @@
       radial-gradient(760px 480px at 96% 0%, var(--bg-glow2), transparent 62%),
       var(--bg);
     background-repeat:no-repeat;
-    transition:background-color .2s ease, color .2s ease;
+    transition:background-color .28s ease, color .28s ease;
     overflow-x:clip;
   }
   [hidden]{display:none !important}
@@ -300,8 +303,14 @@
 
   /* ───── Tabs ───── */
   .tabsbar{background:transparent}
-  .tabs{display:flex; align-items:center; gap:6px; overflow-x:auto; padding:5px 0 8px; scrollbar-width:none; -ms-overflow-style:none}
-  .tabs::-webkit-scrollbar{display:none}
+  .tabs{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:5px 0 8px}
+  .tabsbar .wrap{position:relative}
+  .tabsbar .wrap::before, .tabsbar .wrap::after{content:""; position:absolute; top:4px; bottom:8px; width:46px; pointer-events:none; opacity:0; transition:opacity .15s ease; z-index:2}
+  .tabsbar .wrap::before{left:0; background:linear-gradient(90deg, var(--header-bg) 24%, transparent)}
+  .tabsbar .wrap::after{right:0; background:linear-gradient(270deg, var(--header-bg) 24%, transparent)}
+  .tabsbar.can-left .wrap::before, .tabsbar.can-right .wrap::after{opacity:1}
+  .tabs-more{display:none; position:absolute; right:2px; top:8px; z-index:3; align-items:center; gap:2px; height:28px; padding:0 9px 0 11px; border-radius:999px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; box-shadow:var(--shadow-sm)}
+  .tabs-more svg{width:11px; height:11px; color:var(--accent)}
   .tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 13px; border-radius:999px; border:1px solid transparent; color:var(--tab-ink); font-size:13px; font-weight:700; letter-spacing:-0.02em; white-space:nowrap; transition:color .15s, background .15s, border-color .15s}
   .tab:hover{color:var(--tab-hover-ink); background:var(--tab-hover-bg)}
   .tab .cnt{font-size:10.5px; font-weight:800; opacity:.6; font-variant-numeric:tabular-nums; letter-spacing:0}
@@ -326,7 +335,9 @@
   .src-badge{display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:-0.01em; line-height:1; white-space:nowrap; border:1px solid transparent}
   .src-official{background:var(--src-official-bg); color:var(--src-official-ink); border-color:var(--src-official-b)}
   .src-ad{background:var(--src-ad-bg); color:var(--src-ad-ink); border-color:var(--src-ad-b)}
-  .legend{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--mute); white-space:nowrap}
+  .legend{display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; font-size:11px; color:var(--mute); line-height:1.45; min-width:0; max-width:100%}
+  .lg-item{display:inline-flex; align-items:center; flex-wrap:wrap; gap:3px 5px; min-width:0; max-width:100%}
+  .lg-text{white-space:normal; word-break:keep-all; overflow-wrap:anywhere}
   .legend .src-badge{height:20px; font-size:10px; padding:0 7px}
 
   /* ═══════════════════════════════════════════════════════════════
@@ -649,11 +660,14 @@
   .modal-overlay{position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:var(--overlay); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); overflow-y:auto}
   .modal-overlay.is-open{display:flex; animation:ovIn .18s ease}
   @keyframes ovIn{from{opacity:0} to{opacity:1}}
-  .modal{position:relative; width:min(800px,100%); max-height:calc(100vh - 40px); overflow-y:auto; border-radius:24px; background:var(--modal-bg); border:1px solid var(--modal-b); box-shadow:var(--modal-shadow); padding:24px 28px 20px; animation:popIn .22s ease; scrollbar-width:thin; scrollbar-color:var(--line-2) transparent}
+  .modal{position:relative; display:flex; flex-direction:column; width:min(800px,100%); max-height:85dvh; overflow:hidden; border-radius:24px; background:var(--modal-bg); border:1px solid var(--modal-b); box-shadow:var(--modal-shadow); padding:24px 28px 18px; animation:popIn .22s ease}
   .modal--sm{width:min(560px,100%)}
+  .modal--md{width:min(720px,100%)}
+  .modal-body{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-right:4px; scrollbar-width:thin; scrollbar-color:var(--line-2) transparent}
+  .modal-body::-webkit-scrollbar{width:8px}
+  .modal-body::-webkit-scrollbar-thumb{background:var(--line-2); border-radius:8px}
+  .modal-form{display:flex; flex-direction:column; flex:1 1 auto; min-height:0}
   @keyframes popIn{from{opacity:0; transform:translateY(10px) scale(.985)} to{opacity:1; transform:none}}
-  .modal::-webkit-scrollbar{width:8px}
-  .modal::-webkit-scrollbar-thumb{background:var(--line-2); border-radius:8px}
   .modal-x{position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:50%; background:var(--modal-x-bg); border:1px solid var(--modal-x-b); display:flex; align-items:center; justify-content:center; color:var(--modal-x-ink)}
   .modal-x:hover{color:var(--modal-x-hover-ink); background:var(--modal-x-hover-bg)}
   .modal-x svg{width:15px; height:15px}
@@ -716,7 +730,7 @@
   .flow .step{padding:5px 10px; border-radius:8px; background:var(--step-bg); border:1px solid var(--step-b); font-weight:700; color:var(--step-ink); white-space:nowrap}
   .flow .sep{color:var(--sep); font-weight:700}
   .modal-note{margin-top:10px; font-size:11px; color:var(--mute); line-height:1.55; word-break:keep-all}
-  .modal-actions{margin-top:12px; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap}
+  .modal-actions{margin-top:12px; padding-top:12px; border-top:1px solid var(--line); display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; flex:0 0 auto}
 
   /* 신고 모달 */
   .rep-field{margin:12px 0 0; padding:0; border:0; min-width:0}
@@ -735,6 +749,75 @@
   .checklist li{counter-increment:ck; display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--tier-bg); font-size:12.8px; line-height:1.55; color:var(--tier-li); word-break:keep-all}
   .checklist li::before{content:counter(ck); flex:0 0 22px; width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--accent-bg); border:1px solid var(--accent-line); color:var(--accent); font-size:11px; font-weight:800; margin-top:1px}
   .checklist li b{color:var(--ink); font-weight:800}
+
+  /* ═══════════════════════════════════════════════════════════════
+     v4.2 — Phase 1: 실입력 폼 · 약관 모달 · 푸터 운영주체 · 테마 전환 동기화
+     ═══════════════════════════════════════════════════════════════ */
+  /* 푸터 운영 주체 · 공식 연락처 */
+  .foot-org{display:flex; flex-wrap:wrap; align-items:center; gap:7px 18px; padding:11px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); font-size:12px; color:var(--sub); line-height:1.5}
+  .fo-item{display:inline-flex; align-items:center; flex-wrap:wrap; gap:5px 6px; min-width:0}
+  .fo-k{display:inline-flex; align-items:center; height:21px; padding:0 7px; border-radius:6px; background:var(--surface-3); border:1px solid var(--line); font-size:10px; font-weight:800; letter-spacing:.05em; color:var(--mute); white-space:nowrap}
+  .fo-v b{color:var(--ink); font-weight:800}
+  .fo-link{color:var(--accent); font-weight:800; text-decoration:underline; text-underline-offset:2px; word-break:break-all}
+  .fo-link:hover{color:var(--accent-2)}
+  .foot-policy-links{display:inline-flex; align-items:center; flex-wrap:wrap; gap:2px 7px; margin-left:auto; font-size:11.5px; color:var(--mute)}
+  .foot-policy-links button{font-size:11.5px; font-weight:800; color:var(--sub); text-decoration:underline; text-underline-offset:2px; padding:2px 0; white-space:nowrap}
+  .foot-policy-links button:hover{color:var(--accent)}
+  .fl-sep{color:var(--line-2); font-weight:800}
+  .legal b{color:var(--ink); font-weight:800}
+
+  /* 공식 문의 칩 */
+  .mail-chip{display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:999px; background:var(--tier-bg); border:1px solid var(--line-2); color:var(--ink); font-size:11.5px; font-weight:800; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+  .mail-chip:hover{border-color:var(--accent); color:var(--accent)}
+  .policy-v--chips{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+
+  /* 실입력 폼 (입점 문의 · 사기/오류 제보) */
+  .form-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; margin-top:14px}
+  .form-grid--1{grid-template-columns:minmax(0,1fr)}
+  .fld{display:flex; flex-direction:column; gap:5px; min-width:0}
+  .fld--full{grid-column:1 / -1}
+  .fld-k{font-size:11.5px; font-weight:800; color:var(--sub); letter-spacing:.01em}
+  .fld-k i, .rep-field .req{font-style:normal; color:var(--rules-x); margin-left:2px}
+  .fld-in, .fld-sel, .fld-ta{display:block; width:100%; border-radius:10px; border:1px solid var(--line); background:var(--field-bg); color:var(--field-ink); font:inherit; font-size:13px; letter-spacing:-.01em; padding:9px 11px; outline:none; min-width:0; transition:border-color .15s, background .15s, box-shadow .15s}
+  .fld-in, .fld-sel{height:40px; padding-top:0; padding-bottom:0}
+  .fld-sel{appearance:none; -webkit-appearance:none; padding-right:32px; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B95A5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 11px center; background-size:12px}
+  .fld-ta{min-height:84px; resize:vertical; line-height:1.55}
+  .fld-ta--sm{min-height:62px}
+  .fld-in::placeholder, .fld-ta::placeholder{color:var(--field-ph)}
+  .fld-in:focus, .fld-sel:focus, .fld-ta:focus{border-color:var(--field-focus-b); background:var(--field-focus-bg); box-shadow:0 0 0 3px var(--accent-ring)}
+  .fld-in.is-err, .fld-sel.is-err, .fld-ta.is-err, .consent.is-err{border-color:var(--rules-x); box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+  .consent{grid-column:1 / -1; display:flex; align-items:flex-start; gap:8px; padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:var(--tier-bg); font-size:12px; color:var(--sub); line-height:1.55; cursor:pointer; word-break:keep-all}
+  .consent input{width:16px; height:16px; margin:2px 0 0; accent-color:var(--accent-2); flex:0 0 auto}
+  .consent b{color:var(--ink); font-weight:800}
+  .form-err{margin-top:10px; padding:9px 12px; border-radius:10px; border:1px solid var(--rules-b); background:var(--rules-bg); color:var(--rules-t); font-size:12.5px; font-weight:700; line-height:1.5; word-break:keep-all}
+  .form-result{margin-top:12px; padding:12px 14px; border-radius:13px; border:1px solid var(--accent-line); background:var(--accent-bg); display:flex; flex-direction:column; gap:8px}
+  .fr-head{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:var(--accent); line-height:1.4}
+  .fr-head svg{width:15px; height:15px; flex:0 0 auto}
+  .fr-desc{font-size:12px; color:var(--sub); line-height:1.55; word-break:keep-all}
+  .fr-desc b{color:var(--ink); font-weight:800}
+  .fr-actions{display:flex; flex-wrap:wrap; gap:7px}
+  .fr-actions .btn-gold, .fr-actions .btn-ghost{height:36px; font-size:12.5px; padding:0 13px; gap:5px}
+  .fr-actions .btn-gold svg{width:14px; height:14px}
+  .fr-preview{margin:0; padding:10px 11px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; line-height:1.55; white-space:pre-wrap; word-break:break-word; max-height:150px; overflow:auto; scrollbar-width:thin}
+  .fr-copy-msg{font-size:11.5px; font-weight:700; color:var(--accent); line-height:1.5}
+  .fr-note{font-size:11px; color:var(--mute); line-height:1.5; word-break:keep-all}
+  .rep-anon{margin-top:10px}
+
+  /* 약관 모달 (탭형 통합: 이용약관 · 개인정보처리방침 · 면책 고지) */
+  .legal-tabs{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .legal-tab{height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); font-size:12.5px; font-weight:800; color:var(--sub); white-space:nowrap; transition:color .15s, background .15s, border-color .15s}
+  .legal-tab:hover{color:var(--ink); border-color:var(--line-2)}
+  .legal-tab.is-active{background:var(--tab-on-bg); color:var(--tab-on-ink); border-color:transparent; box-shadow:var(--tab-on-shadow)}
+  .legal-panel{margin-top:12px; display:flex; flex-direction:column; gap:7px}
+  .legal-panel h4{margin-top:5px; font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+  .legal-panel p{font-size:12.3px; color:var(--sub); line-height:1.68; word-break:keep-all}
+  .legal-panel b{color:var(--ink); font-weight:800}
+  .legal-meta{margin-top:12px}
+
+  /* 다크/라이트 전환 transition 동기화 — 전환 중에만 모든 요소의 색상·그림자 transition 타이밍을 통일 */
+  html.theme-switching, html.theme-switching body, html.theme-switching body *, html.theme-switching body *::before, html.theme-switching body *::after{
+    transition: background-color .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease, fill .28s ease, stroke .28s ease, opacity .28s ease !important;
+  }
 
   /* ───── Responsive ───── */
   @media (max-width:1240px){
@@ -759,7 +842,9 @@
     .tg-btn{width:40px; height:40px; padding:0; justify-content:center; border-radius:12px; flex:0 0 auto}
     .tg-btn .tg-label{display:none}
     .search-input{height:40px}
-    .tabs{margin:0 -24px; padding:4px 24px 8px}
+    .tabs{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scroll-behavior:smooth; margin:0 -24px; padding:4px 24px 8px; scrollbar-width:none; -ms-overflow-style:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tabs-more{display:inline-flex}
     .banner-group.half{grid-template-columns:minmax(0,1fr)}
     .banner--wide{grid-column:auto}
     .banner--half .b-title{font-size:clamp(23px, 4.6vw, 31px)}
@@ -798,7 +883,8 @@
     .rp-btn{align-self:flex-start}
     .owned-sec .legend{font-size:10.8px}
     .modal-overlay{padding:12px; align-items:flex-start}
-    .modal{max-height:calc(100vh - 24px); padding:20px 16px 16px; border-radius:20px}
+    .modal{max-height:85dvh; padding:20px 16px 14px; border-radius:20px}
+    .form-grid{grid-template-columns:minmax(0,1fr)}
     .modal h3{font-size:19px}
     .rules-list{grid-template-columns:1fr}
     .box-soon{flex-direction:column; align-items:stretch; gap:12px; padding:18px 16px}
@@ -816,6 +902,11 @@
   }
   @media (max-width:520px){
     .rank-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:720px){
+    .clockbar{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; width:100%; overflow:visible}
+    .clk{min-width:0; padding:0 8px}
+    .clk-city{overflow:hidden; text-overflow:ellipsis}
   }
   @media (max-width:420px){
     .masthead{gap:8px}
@@ -994,9 +1085,10 @@
       </div>
     </div>
   </div>
-  <nav class="tabsbar" aria-label="카테고리 필터">
+  <nav class="tabsbar" id="tabsbar" aria-label="카테고리 필터">
     <div class="wrap">
       <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+      <button type="button" class="tabs-more" id="tabsMore" aria-label="카테고리 탭 더 보기" hidden>더 보기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
   </nav>
 </header>
@@ -1024,7 +1116,7 @@
         <h2 id="ownedTitle"><span id="ownedTitleText">운영팀 보유 채널 6종</span> <span class="sec-count" id="ownedCount">6</span></h2>
       </div>
       <div class="sec-side">
-        <span class="legend" aria-label="배지 안내"><span class="own-badge">공식/자사</span>운영팀이 직접 운영하는 보유 채널(광고 아님) · 카테고리별 점수·별점 없음</span>
+        <span class="legend" aria-label="배지 안내"><span class="lg-item"><span class="own-badge">공식/자사</span><span class="lg-text">운영팀이 직접 운영하는 보유 채널(광고 아님) · 카테고리별 점수·별점 없음</span></span></span>
       </div>
     </div>
     <p class="owned-statement" role="note">
@@ -1068,7 +1160,7 @@
         <h2 id="rankTitle"><span id="rankTitleText">카테고리별 공식 사이트 10선</span> <span class="sec-count" id="rankCount">50</span></h2>
       </div>
       <div class="sec-side">
-        <span class="legend" aria-label="배지 안내"><span class="src-badge src-official">공식·자연</span>공식 사이트·자체 채널(비광고) <span class="src-badge src-ad">광고</span>유료 배너·상단 고정·독점 슬롯</span>
+        <span class="legend" aria-label="배지 안내"><span class="lg-item"><span class="src-badge src-official">공식·자연</span><span class="lg-text">공식 사이트·자체 채널(비광고)</span></span><span class="lg-item"><span class="src-badge src-ad">광고</span><span class="lg-text">유료 배너·상단 고정·독점 슬롯</span></span></span>
         <button type="button" class="btn-reset" id="resetBtn" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>검색 · 필터 초기화</button>
       </div>
     </div>
@@ -1095,7 +1187,7 @@
 
     <p class="grid-note">
       <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
-      <span>‘공식/자사’는 운영팀이 직접 운영하는 보유 채널(광고 아님), ‘공식·자연’은 광고·제휴와 무관한 외부 공식 사이트·채널, ‘광고’는 유료 배너·상단 고정·독점 배너 슬롯입니다. ‘[배너 광고 입점 예시]’와 ‘입점’ 버튼은 레이아웃·수익화 시연용이며 실제 광고주가 아닙니다. 모든 외부 링크는 새 창에서 열리며, 공식 사이트 10선의 순서는 카테고리별 인지도 기준 예시 배열(점수형 평가 아님)입니다. 외부 채널이 충분히 모인 뒤 점수형 랭킹을 공개합니다. 최종 확인일: 2027-01-02. 배너·보유 채널 클릭 수는 서버 전송 없이 이 브라우저(localStorage)에만 익명 카운트로 저장됩니다.</span>
+      <span>‘공식/자사’는 운영팀이 직접 운영하는 보유 채널(광고 아님), ‘공식·자연’은 광고·제휴와 무관한 외부 공식 사이트·채널, ‘광고’는 유료 배너·상단 고정·독점 배너 슬롯입니다. ‘[배너 광고 입점 예시]’ 슬롯은 광고주를 모집 중인 자리이며 아직 실제 광고주가 아니고, ‘입점’ 버튼으로 입점 문의를 접수할 수 있습니다. 모든 외부 링크는 새 창에서 열리며, 공식 사이트 10선의 순서는 카테고리별 인지도 기준 예시 배열(점수형 평가 아님)입니다. 외부 채널이 충분히 모인 뒤 점수형 랭킹을 공개합니다. 최종 확인일: 2027-01-02. 배너·보유 채널 클릭 수는 서버 전송 없이 이 브라우저(localStorage)에만 익명 카운트로 저장됩니다.</span>
     </p>
     <span class="sr-only" id="liveCount" aria-live="polite"></span>
   </section>
@@ -1128,144 +1220,232 @@
         <button type="button" data-open-modal data-slot="채널 등록 · 배너 · 입점 문의">채널 등록 · 입점 문의</button>
       </div>
     </div>
+    <div class="foot-org" aria-label="운영 주체 및 공식 연락처">
+      <span class="fo-item"><span class="fo-k">운영 주체</span><span class="fo-v"><b>VEIL PARTNERS</b> (모두판 MODUPAN 운영팀)</span></span>
+      <span class="fo-item"><span class="fo-k">공식 이메일</span><a class="fo-link" href="mailto:briankim88888@gmail.com">briankim88888@gmail.com</a></span>
+      <span class="fo-item"><span class="fo-k">공식 텔레그램</span><a class="fo-link" href="https://t.me/BX7749" target="_blank" rel="noopener noreferrer">@BX7749</a></span>
+    </div>
     <div class="foot-meta">
       <span class="verified-chip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>최종 확인일: 2027-01-02</span>
       <span class="foot-domain">모두판(MODUPAN) · 합법 재테크·부업·꿀템 공식 허브</span>
+      <span class="foot-policy-links" aria-label="약관 및 정책 문서">
+        <button type="button" data-open-legal="terms">이용약관</button><span class="fl-sep" aria-hidden="true">·</span>
+        <button type="button" data-open-legal="privacy">개인정보처리방침</button><span class="fl-sep" aria-hidden="true">·</span>
+        <button type="button" data-open-legal="disclaimer">면책 고지</button>
+      </span>
     </div>
-    <p class="legal">모두판(MODUPAN)은 공개된 합법 채널과 공식 사이트만 모아 정리한 큐레이션 디렉토리입니다. ‘공식/자사’는 운영팀이 직접 운영하는 보유 채널(광고 아님)이며 자연 순위·광고 영역과 분리해 표시합니다. ‘광고’ 배지가 붙은 슬롯(유료 배너·상단 고정·독점 배너)은 광고이며, ‘공식·자연’은 광고·제휴와 무관한 외부 공식 사이트·채널입니다. 불법 도박·성인·레플리카·토렌트·종목 리딩방(유사투자자문)은 어떤 조건으로도 등록하지 않으며, 외부 채널·사이트 이용과 투자·구매 결과에 대한 책임은 각 이용자와 해당 채널에 있습니다.</p>
-    <p class="foot-note">‘[배너 광고 입점 예시]’ 슬롯과 ‘입점’ 버튼은 레이아웃·수익화 시연용이며 실제 광고주가 아닙니다. ‘생활비·통신·이사 비교(자체 준비중)’는 특정 업체와 공식 제휴가 아닌 자체 기획 비교·중개 서비스 예정 슬롯입니다. 공공기관·공식 사이트는 광고·제휴와 무관한 공개 안내 목적으로만 수록합니다. 사기 제보는 오픈형 자유 게시판 없이 제보 접수 → 관리자 검수 후 익명 패턴 사례만 게시합니다. 최종 확인일: 2027-01-02. 모든 외부 링크는 새 창에서 열립니다.</p>
-    <p class="copy">© 2027 MODUPAN · All rights reserved.</p>
+    <p class="legal"><b>운영 주체</b> VEIL PARTNERS(모두판 MODUPAN 운영팀) · 문의 briankim88888@gmail.com · 텔레그램 @BX7749. 모두판(MODUPAN)은 공개된 합법 채널과 공식 사이트만 모아 정리한 큐레이션 디렉토리입니다. ‘공식/자사’는 운영팀이 직접 운영하는 보유 채널(광고 아님)이며 자연 순위·광고 영역과 분리해 표시합니다. ‘광고’ 배지가 붙은 슬롯(유료 배너·상단 고정·독점 배너)은 광고이며, ‘공식·자연’은 광고·제휴와 무관한 외부 공식 사이트·채널입니다. 불법 도박·성인·레플리카·토렌트·종목 리딩방(유사투자자문)은 어떤 조건으로도 등록하지 않으며, 외부 채널·사이트 이용과 투자·구매 결과에 대한 책임은 각 이용자와 해당 채널에 있습니다.</p>
+    <p class="foot-note">‘[배너 광고 입점 예시]’ 슬롯은 광고주를 모집 중인 자리이며 아직 실제 광고주가 아닙니다. ‘입점’ 버튼은 입점 문의 폼으로 연결됩니다. ‘생활비·통신·이사 비교(자체 준비중)’는 특정 업체와 공식 제휴가 아닌 자체 기획 비교·중개 서비스 예정 슬롯입니다. 공공기관·공식 사이트는 광고·제휴와 무관한 공개 안내 목적으로만 수록합니다. 입점 문의·사기 제보는 문의·제보 폼에서 내용을 만든 뒤 이메일(briankim88888@gmail.com) 또는 텔레그램(@BX7749)으로 직접 보내 주시면 접수됩니다. 사기 제보는 오픈형 자유 게시판 없이 제보 접수 → 관리자 검수 후 익명 패턴 사례만 게시합니다. 최종 확인일: 2027-01-02. 모든 외부 링크는 새 창에서 열립니다.</p>
+    <p class="copy">© 2027 MODUPAN · VEIL PARTNERS · All rights reserved.</p>
   </div>
 </footer>
 
-<!-- ───── 입점 · 배너 문의 모달 ───── -->
+<!-- ───── 입점 · 배너 문의 모달 (v4.2 실입력 폼 · 서버 저장 없음 · 이메일/텔레그램 직접 전달) ───── -->
 <div class="modal-overlay" id="modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button type="button" class="modal-x" data-close-modal aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
-    <span class="eyebrow"><span class="dot"></span>PARTNERSHIP · 입점 · 배너 문의</span>
-    <h3 id="modalTitle">채널 등록 · 배너 · 입점 문의</h3>
-    <p class="modal-sub">모두판은 합법 채널·브랜드만 다룹니다. 입점 기준을 통과한 채널만 노출되며, 유료 슬롯은 ‘광고’ 배지로, 공식 사이트·자체 채널은 ‘공식·자연’ 배지로 명확히 구분합니다.</p>
-    <p class="modal-ctx" id="modalCtx" hidden><span class="dot"></span><span>선택한 슬롯</span><b id="modalCtxText"></b></p>
+    <form class="modal-form" id="inquiryForm" novalidate>
+      <div class="modal-body">
+        <span class="eyebrow"><span class="dot"></span>PARTNERSHIP · 입점 · 배너 문의</span>
+        <h3 id="modalTitle">채널 등록 · 배너 · 입점 문의</h3>
+        <p class="modal-sub">모두판은 합법 채널·브랜드만 다룹니다. 아래 내용을 적고 <b>문의 접수 준비</b>를 누르면 이메일·텔레그램으로 바로 보낼 수 있게 정리해 드립니다. 입점 기준을 통과한 채널만 노출되며, 유료 슬롯은 ‘광고’ 배지로, 공식 사이트·자체 채널은 ‘공식·자연’ 배지로 명확히 구분합니다.</p>
+        <p class="modal-ctx" id="modalCtx" hidden><span class="dot"></span><span>선택한 항목</span><b id="modalCtxText"></b></p>
 
-    <div class="tiers">
-      <div class="tier">
-        <span class="tier-badge">FREE · 무료 등록</span>
-        <h4>무료 등록</h4>
-        <div class="price">0원</div>
-        <p>합법성 심사 통과 후 카테고리 박스(10선)에 기본 노출 · <b>공식·자연</b> 배지</p>
-        <ul>
-          <li>공개 링크 · 합법 채널</li>
-          <li>카테고리 박스 게재</li>
-          <li>검색 · 카테고리 필터 노출</li>
-        </ul>
-      </div>
-      <div class="tier is-pick">
-        <span class="tier-badge">FIXED · 상단 고정 유료</span>
-        <h4>상단 고정 유료</h4>
-        <div class="price">미팅 확정 전 · 협의</div>
-        <p>카테고리 박스 <b>상단 고정 슬롯</b> + <b>광고</b> 배지 명시</p>
-        <ul>
-          <li>5개 카테고리 박스 중 선택</li>
-          <li>10선 중 상단 고정 배치</li>
-          <li>‘광고’ 표기로 광고임을 명확히</li>
-        </ul>
-      </div>
-      <div class="tier">
-        <span class="tier-badge">EXCLUSIVE · 독점 배너</span>
-        <h4>독점 배너</h4>
-        <div class="price">미팅 확정 전 · 협의</div>
-        <p>첫 화면 <b>1열 풀배너 · 2열 와이드 배너 독점</b> + <b>광고</b> 배지 명시</p>
-        <ul>
-          <li>첫 화면 최상단 대형 배너 독점</li>
-          <li>텔레그램 · 유튜브 · 웹 클릭 직행</li>
-          <li>기간 · 슬롯 수 협의</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="policy-strip">
-      <span class="ps-k">결제·심사 원칙</span>
-      <span>원화(계좌이체·세금계산서·카드) 기본</span><span class="ps-sep">·</span>
-      <span>해외 합법 크립토 한정 USDT 병행</span><span class="ps-sep">·</span>
-      <span class="ps-bad">불법·리딩방 100% 거절</span>
-    </div>
-
-    <div class="policies">
-      <div class="policy">
-        <div class="policy-k">문의 창구</div>
-        <div class="policy-v">
-          <span class="tg-chip"><i><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg></i>텔레그램 공식 문의</span>
-          <span class="ph-badge">계정 연결 전 · 플레이스홀더</span>
+        <div class="form-grid">
+          <label class="fld">
+            <span class="fld-k">채널명 <i>*</i></span>
+            <input type="text" class="fld-in" id="inqName" name="inqName" maxlength="80" autocomplete="organization" placeholder="예: 홍길동 경제채널">
+          </label>
+          <label class="fld">
+            <span class="fld-k">채널 URL · 주소 <i>*</i></span>
+            <input type="text" class="fld-in" id="inqUrl" name="inqUrl" maxlength="200" inputmode="url" autocomplete="url" placeholder="예: https://t.me/채널 또는 @handle">
+          </label>
+          <label class="fld">
+            <span class="fld-k">연락처 (이메일 또는 텔레그램) <i>*</i></span>
+            <input type="text" class="fld-in" id="inqContact" name="inqContact" maxlength="120" placeholder="예: name@example.com 또는 @telegram_id">
+          </label>
+          <label class="fld">
+            <span class="fld-k">희망 슬롯 <i>*</i></span>
+            <select class="fld-sel" id="inqSlot" name="inqSlot">
+              <option value="general">일반 등록 추천 (무료 등록)</option>
+              <option value="hero">히어로 배너 (첫 화면 풀배너·와이드)</option>
+              <option value="category">카테고리 스폰서 (카테고리 박스 상단 고정)</option>
+              <option value="bundle">결합 패키지 (배너 + 카테고리 + 텔레그램)</option>
+              <option value="other">기타 · 추천 받기</option>
+            </select>
+          </label>
+          <label class="fld fld--full">
+            <span class="fld-k">문의 내용 <i>*</i></span>
+            <textarea class="fld-ta" id="inqMsg" name="inqMsg" rows="3" maxlength="600" placeholder="예: 채널 소개, 희망 게재 시점, 문의하실 내용을 적어 주세요"></textarea>
+          </label>
+          <label class="consent" id="inqConsentWrap">
+            <input type="checkbox" id="inqConsent" name="inqConsent">
+            <span><b>개인정보 수집·이용 안내에 동의합니다 (필수)</b> — 입력한 연락처와 문의 내용은 회신·입점 검토 목적으로만 사용하며, 사이트 서버에는 저장하지 않습니다.</span>
+          </label>
         </div>
-        <p class="policy-n">실제 공식 텔레그램 계정 연결 전까지는 자리 표시용입니다. 미팅 확정 후 실제 문의 창구를 안내합니다.</p>
-      </div>
-      <div class="policy">
-        <div class="policy-k">결제 방식</div>
-        <ul class="policy-list">
-          <li><span><b>국내 · 합법 브랜드</b> — 기본 <span class="em">원화: 계좌이체(세금계산서) · 카드</span></span></li>
-          <li><span><b>해외 · 합법 크립토 프로젝트 한정</b> — <span class="em">USDT 병행 협의 가능</span> (신원 · 업종 확인 및 세무 신고 전제)</span></li>
-        </ul>
-      </div>
-      <div class="policy policy--reject">
-        <div class="policy-k">입점 심사</div>
-        <p class="policy-v">불법 도박 · 성인 · 레플리카 · 사기성 리딩방 · 무단 토렌트 <b>100% 거절</b></p>
-        <button type="button" class="policy-link" data-open-check><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>입점 심사 체크리스트 3줄 보기</button>
-      </div>
-    </div>
+        <p class="form-err" id="inqErr" role="alert" hidden></p>
 
-    <div class="rules">
-      <div class="rules-title"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg>절대 등록 불가 — 어떤 조건도 예외 없음</div>
-      <ul class="rules-list">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>불법 도박·베팅·카지노·사설 토토</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>성인·레플리카·무단 토렌트</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>주식·코인 종목 리딩방, 유사투자자문, 수익 보장</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>사기·먹튀 이력, 선입금 요구, 불법 대출</li>
-      </ul>
-    </div>
+        <div class="form-result" id="inqResult" hidden>
+          <p class="fr-head"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>접수 내용이 준비되었습니다</span></p>
+          <p class="fr-desc">아래 방법 중 편한 것으로 보내 주세요. 보안상 입력 정보는 모두판 서버에 저장되지 않으며, 이메일·텔레그램으로 <b>직접 전달된 내용만</b> 접수됩니다.</p>
+          <div class="fr-actions">
+            <a class="btn-gold" id="inqMailto" href="mailto:briankim88888@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg><span>이메일로 보내기</span></a>
+            <button type="button" class="btn-ghost" id="inqCopy">내용 1탭 복사</button>
+            <a class="btn-ghost" id="inqTg" href="https://t.me/BX7749" target="_blank" rel="noopener noreferrer">텔레그램 열기 (@BX7749)</a>
+          </div>
+          <pre class="fr-preview" id="inqPreview" tabindex="0" aria-label="보낼 문의 내용 미리보기"></pre>
+          <p class="fr-copy-msg" id="inqCopyMsg" role="status" hidden></p>
+          <p class="fr-note">보내실 곳 — 이메일 briankim88888@gmail.com · 텔레그램 @BX7749. 텔레그램으로 보낼 때는 [내용 1탭 복사] 후 대화창에 붙여넣어 주세요.</p>
+        </div>
 
-    <div class="flow">
-      <span class="step">① 채널 · 브랜드 정보 제출</span><span class="sep">→</span>
-      <span class="step">② 합법성 · 공개 링크 검토 (불법 100% 거절)</span><span class="sep">→</span>
-      <span class="step">③ 결제 · 슬롯 배치 및 게재</span>
-    </div>
-    <p class="modal-note">※ 이 화면은 미팅 시연용 목업입니다. 실제 문의 창구·견적·계약 조건은 미팅 확정 후 안내되며, 도메인은 modupan.com 기준으로 표기했습니다.</p>
-    <div class="modal-actions">
-      <button type="button" class="btn-ghost" data-close-modal>닫기</button>
-    </div>
+        <div class="tiers">
+          <div class="tier">
+            <span class="tier-badge">FREE · 무료 등록</span>
+            <h4>무료 등록</h4>
+            <div class="price">0원</div>
+            <p>합법성 심사 통과 후 카테고리 박스(10선)에 기본 노출 · <b>공식·자연</b> 배지</p>
+            <ul>
+              <li>공개 링크 · 합법 채널</li>
+              <li>카테고리 박스 게재</li>
+              <li>검색 · 카테고리 필터 노출</li>
+            </ul>
+          </div>
+          <div class="tier is-pick">
+            <span class="tier-badge">FIXED · 상단 고정 유료</span>
+            <h4>상단 고정 유료</h4>
+            <div class="price">견적 문의 · 협의</div>
+            <p>카테고리 박스 <b>상단 고정 슬롯</b> + <b>광고</b> 배지 명시</p>
+            <ul>
+              <li>5개 카테고리 박스 중 선택</li>
+              <li>10선 중 상단 고정 배치</li>
+              <li>‘광고’ 표기로 광고임을 명확히</li>
+            </ul>
+          </div>
+          <div class="tier">
+            <span class="tier-badge">EXCLUSIVE · 독점 배너</span>
+            <h4>독점 배너</h4>
+            <div class="price">견적 문의 · 협의</div>
+            <p>첫 화면 <b>1열 풀배너 · 2열 와이드 배너 독점</b> + <b>광고</b> 배지 명시</p>
+            <ul>
+              <li>첫 화면 최상단 대형 배너 독점</li>
+              <li>텔레그램 · 유튜브 · 웹 클릭 직행</li>
+              <li>기간 · 슬롯 수 협의</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="policy-strip">
+          <span class="ps-k">결제·심사 원칙</span>
+          <span>원화(계좌이체·세금계산서·카드) 기본</span><span class="ps-sep">·</span>
+          <span>해외 합법 크립토 한정 USDT 병행</span><span class="ps-sep">·</span>
+          <span class="ps-bad">불법·리딩방 100% 거절</span>
+        </div>
+
+        <div class="policies">
+          <div class="policy">
+            <div class="policy-k">공식 문의 창구</div>
+            <div class="policy-v policy-v--chips">
+              <a class="tg-chip" href="https://t.me/BX7749" target="_blank" rel="noopener noreferrer"><i><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg></i>텔레그램 @BX7749</a>
+              <a class="mail-chip" href="mailto:briankim88888@gmail.com">briankim88888@gmail.com</a>
+            </div>
+            <p class="policy-n">위 이메일·텔레그램으로 직접 연락하시면 운영팀이 확인 후 회신합니다. 사이트에 입력한 내용은 서버에 저장되지 않습니다.</p>
+          </div>
+          <div class="policy">
+            <div class="policy-k">결제 방식</div>
+            <ul class="policy-list">
+              <li><span><b>국내 · 합법 브랜드</b> — 기본 <span class="em">원화: 계좌이체(세금계산서) · 카드</span></span></li>
+              <li><span><b>해외 · 합법 크립토 프로젝트 한정</b> — <span class="em">USDT 병행 협의 가능</span> (신원 · 업종 확인 및 세무 신고 전제)</span></li>
+            </ul>
+          </div>
+          <div class="policy policy--reject">
+            <div class="policy-k">입점 심사</div>
+            <p class="policy-v">불법 도박 · 성인 · 레플리카 · 사기성 리딩방 · 무단 토렌트 <b>100% 거절</b></p>
+            <button type="button" class="policy-link" data-open-check><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>입점 심사 체크리스트 3줄 보기</button>
+          </div>
+        </div>
+
+        <div class="rules">
+          <div class="rules-title"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg>절대 등록 불가 — 어떤 조건도 예외 없음</div>
+          <ul class="rules-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>불법 도박·베팅·카지노·사설 토토</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>성인·레플리카·무단 토렌트</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>주식·코인 종목 리딩방, 유사투자자문, 수익 보장</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>사기·먹튀 이력, 선입금 요구, 불법 대출</li>
+          </ul>
+        </div>
+
+        <div class="flow">
+          <span class="step">① 채널 · 브랜드 정보 제출</span><span class="sep">→</span>
+          <span class="step">② 합법성 · 공개 링크 검토 (불법 100% 거절)</span><span class="sep">→</span>
+          <span class="step">③ 결제 · 슬롯 배치 및 게재</span>
+        </div>
+        <p class="modal-note">※ 위 폼을 작성해 [문의 접수 준비]를 누르면 보낼 내용이 정리되고, 이메일·텔레그램으로 직접 보내실 수 있습니다. 견적·계약 조건은 검토 후 회신드리며, 도메인은 modupan.com 기준으로 표기했습니다.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-modal>닫기</button>
+        <button type="submit" class="btn-gold" id="inqSubmit">문의 접수 준비</button>
+      </div>
+    </form>
   </div>
 </div>
 
-<!-- ───── 변질·오류 신고 모달 ───── -->
+<!-- ───── 변질·오류 · 사기 제보 모달 (v4.2 실입력 폼 · 익명 검수) ───── -->
 <div class="modal-overlay" id="reportModal" hidden>
   <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
     <button type="button" class="modal-x" data-close-modal aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
-    <span class="eyebrow"><span class="dot"></span>REPORT · 변질·오류 · 사기 제보</span>
-    <h3 id="reportTitle">변질·오류 · 사기 제보</h3>
-    <p class="modal-sub">링크가 깨졌거나 정보가 변질·오류, 또는 사기 의심 사례가 있다면 알려 주세요. 접수 내용은 서버로 전송되지 않고 이 브라우저에만 임시 저장되며, 정식 오픈 후 운영 창구에서 확인합니다.</p>
-    <p class="rep-policy-line"><b>오픈형 자유 게시판이 아닙니다.</b> 특정 업체 실명·허위 제보로 인한 분쟁 방지를 위해 제보 접수 → 관리자 검수 후 익명 패턴 사례만 게시합니다.</p>
-    <p class="modal-ctx" id="reportCtx" hidden><span class="dot"></span><span>신고 대상</span><b id="reportCtxText"></b></p>
+    <form class="modal-form" id="reportForm" novalidate>
+      <div class="modal-body">
+        <span class="eyebrow"><span class="dot"></span>REPORT · 변질·오류 · 사기 제보</span>
+        <h3 id="reportTitle">변질·오류 · 사기 제보</h3>
+        <p class="modal-sub">링크가 깨졌거나 정보가 변질·오류, 또는 사기 의심 사례가 있다면 알려 주세요. 아래 내용을 적고 <b>제보 접수 준비</b>를 누르면 이메일·텔레그램으로 바로 보낼 수 있게 정리해 드립니다. 입력 내용은 서버에 저장되지 않습니다.</p>
+        <p class="rep-policy-line"><b>오픈형 자유 게시판이 아닙니다.</b> 특정 업체 실명·허위 제보로 인한 분쟁 방지를 위해 제보 접수 → 관리자 검수 후 익명 패턴 사례만 게시합니다.</p>
 
-    <fieldset class="rep-field">
-      <legend>신고 사유</legend>
-      <div class="rep-reasons" id="repReasons">
-        <label class="rep-radio is-on"><input type="radio" name="repReason" value="링크 깨짐·접속 불가" checked><span>링크 깨짐·접속 불가</span></label>
-        <label class="rep-radio"><input type="radio" name="repReason" value="정보 변질·오류"><span>정보 변질·오류</span></label>
-        <label class="rep-radio"><input type="radio" name="repReason" value="불법·광고 의심"><span>불법·광고 의심</span></label>
-        <label class="rep-radio"><input type="radio" name="repReason" value="사기 의심·피해 제보"><span>사기 의심·피해 제보</span></label>
-        <label class="rep-radio"><input type="radio" name="repReason" value="기타"><span>기타</span></label>
+        <fieldset class="rep-field">
+          <legend>제보 유형 <i class="req">*</i></legend>
+          <div class="rep-reasons" id="repReasons">
+            <label class="rep-radio is-on"><input type="radio" name="repReason" value="링크 깨짐·접속 불가" checked><span>링크 깨짐·접속 불가</span></label>
+            <label class="rep-radio"><input type="radio" name="repReason" value="정보 변질·오류"><span>정보 변질·오류</span></label>
+            <label class="rep-radio"><input type="radio" name="repReason" value="불법·광고 의심"><span>불법·광고 의심</span></label>
+            <label class="rep-radio"><input type="radio" name="repReason" value="사기 의심·피해 제보"><span>사기 의심·피해 제보</span></label>
+            <label class="rep-radio"><input type="radio" name="repReason" value="기타"><span>기타</span></label>
+          </div>
+        </fieldset>
+
+        <div class="form-grid form-grid--1">
+          <label class="fld">
+            <span class="fld-k">대상 URL · 채널명 <i>*</i></span>
+            <input type="text" class="fld-in" id="repTarget" name="repTarget" maxlength="200" placeholder="예: https://... 또는 채널·사이트 이름">
+          </label>
+          <label class="fld">
+            <span class="fld-k">사기 패턴 · 오류 내용 <i>*</i></span>
+            <textarea class="fld-ta" id="repDetail" name="repDetail" rows="3" maxlength="600" placeholder="예: 입금 후 잠적, ‘원금 보장’ 문구로 유도, 링크가 다른 사이트로 바뀜"></textarea>
+          </label>
+          <label class="fld">
+            <span class="fld-k">증거 요약 (선택)</span>
+            <textarea class="fld-ta fld-ta--sm" id="repEvidence" name="repEvidence" rows="2" maxlength="400" placeholder="예: 캡처 속 문구, 입금 계좌, 대화 일시 (파일 첨부는 이메일로 보내 주세요)"></textarea>
+          </label>
+        </div>
+        <p class="form-err" id="repErr" role="alert" hidden></p>
+
+        <div class="form-result" id="repResult" hidden>
+          <p class="fr-head"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>제보 내용이 준비되었습니다</span></p>
+          <p class="fr-desc">아래 방법 중 편한 것으로 보내 주세요. 보안상 입력 정보는 모두판 서버에 저장되지 않으며, 이메일·텔레그램으로 <b>직접 전달된 내용만</b> 접수됩니다. 접수된 제보는 관리자 검수 후 익명 패턴 사례만 게시합니다.</p>
+          <div class="fr-actions">
+            <a class="btn-gold" id="repMailto" href="mailto:briankim88888@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg><span>이메일로 보내기</span></a>
+            <button type="button" class="btn-ghost" id="repCopy">내용 1탭 복사</button>
+            <a class="btn-ghost" id="repTg" href="https://t.me/BX7749" target="_blank" rel="noopener noreferrer">텔레그램 열기 (@BX7749)</a>
+          </div>
+          <pre class="fr-preview" id="repPreview" tabindex="0" aria-label="보낼 제보 내용 미리보기"></pre>
+          <p class="fr-copy-msg" id="repCopyMsg" role="status" hidden></p>
+          <p class="fr-note">보내실 곳 — 이메일 briankim88888@gmail.com · 텔레그램 @BX7749. 증거 이미지·파일은 이메일 첨부로 보내 주세요.</p>
+        </div>
+        <p class="rep-policy-line rep-anon"><b>익명 검수 안내</b> — 제보자 정보와 대상은 운영팀만 확인하며, 게시되는 내용에는 업체·개인 실명을 제외한 사기 패턴만 익명으로 정리합니다.</p>
       </div>
-    </fieldset>
-
-    <label class="rep-field">
-      <span class="rep-label">상세 내용 (선택)</span>
-      <textarea id="reportDetail" rows="3" maxlength="300" placeholder="예: 1번 링크가 다른 사이트로 바뀌었어요"></textarea>
-    </label>
-
-    <p class="rep-done" id="reportDone" role="status" hidden></p>
-    <div class="modal-actions">
-      <button type="button" class="btn-ghost" data-close-modal>닫기</button>
-      <button type="button" class="btn-gold" id="reportSubmit">신고 접수</button>
-    </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-modal>닫기</button>
+        <button type="submit" class="btn-gold" id="repSubmit">제보 접수 준비</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -1273,18 +1453,85 @@
 <div class="modal-overlay" id="checkModal" hidden>
   <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="checkTitle">
     <button type="button" class="modal-x" data-close-modal aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
-    <span class="eyebrow"><span class="dot"></span>CHECKLIST · 입점 심사</span>
-    <h3 id="checkTitle">입점 심사 체크리스트 3줄</h3>
-    <p class="modal-sub">아래 3줄을 모두 통과한 채널·브랜드만 게재합니다. 하나라도 걸리면 어떤 조건으로도 거절합니다.</p>
-    <ol class="checklist">
-      <li><span><b>합법성</b> — 불법 도박·성인·레플리카·무단 토렌트·종목 리딩방(유사투자자문)이 아닌 공개된 합법 채널·공식 사이트인가</span></li>
-      <li><span><b>실체·접근성</b> — 누구나 열 수 있는 공개 링크이고, 운영자·사업자 실체를 확인할 수 있는가</span></li>
-      <li><span><b>표기·환불</b> — 광고·제휴 표기를 지키고, 결제·환불 기준과 문의 창구를 안내할 수 있는가</span></li>
-    </ol>
-    <p class="modal-note">※ 통과한 채널도 ‘광고’ 슬롯(유료 배너·상단 고정·독점 배너)은 ‘광고’ 배지로, 공식 사이트·자체 채널은 ‘공식·자연’ 배지로 구분해 표시합니다.</p>
+    <div class="modal-body">
+      <span class="eyebrow"><span class="dot"></span>CHECKLIST · 입점 심사</span>
+      <h3 id="checkTitle">입점 심사 체크리스트 3줄</h3>
+      <p class="modal-sub">아래 3줄을 모두 통과한 채널·브랜드만 게재합니다. 하나라도 걸리면 어떤 조건으로도 거절합니다.</p>
+      <ol class="checklist">
+        <li><span><b>합법성</b> — 불법 도박·성인·레플리카·무단 토렌트·종목 리딩방(유사투자자문)이 아닌 공개된 합법 채널·공식 사이트인가</span></li>
+        <li><span><b>실체·접근성</b> — 누구나 열 수 있는 공개 링크이고, 운영자·사업자 실체를 확인할 수 있는가</span></li>
+        <li><span><b>표기·환불</b> — 광고·제휴 표기를 지키고, 결제·환불 기준과 문의 창구를 안내할 수 있는가</span></li>
+      </ol>
+      <p class="modal-note">※ 통과한 채널도 ‘광고’ 슬롯(유료 배너·상단 고정·독점 배너)은 ‘광고’ 배지로, 공식 사이트·자체 채널은 ‘공식·자연’ 배지로 구분해 표시합니다.</p>
+    </div>
     <div class="modal-actions">
       <button type="button" class="btn-ghost" data-close-modal>닫기</button>
       <button type="button" class="btn-gold" data-open-modal data-slot="입점 심사 체크리스트 3줄 통과 — 입점 문의">입점 문의하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── 이용약관 · 개인정보처리방침 · 면책 고지 모달 (v4.2 · 탭형 통합) ───── -->
+<div class="modal-overlay" id="legalModal" hidden>
+  <div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <button type="button" class="modal-x" data-close-modal aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="modal-body">
+      <span class="eyebrow"><span class="dot"></span>POLICY · 약관 · 개인정보 · 면책</span>
+      <h3 id="legalTitle">이용약관 · 개인정보처리방침 · 면책 고지</h3>
+      <p class="modal-sub">모두판(MODUPAN) 운영 주체는 <b>VEIL PARTNERS (모두판 MODUPAN 운영팀)</b>이며, 공식 연락처는 이메일 briankim88888@gmail.com · 텔레그램 @BX7749입니다. 아래 탭에서 문서를 골라 확인하세요.</p>
+
+      <div class="legal-tabs" role="tablist" aria-label="정책 문서 선택">
+        <button type="button" class="legal-tab is-active" role="tab" id="ltab-terms" aria-selected="true" aria-controls="lpanel-terms" data-legal-tab="terms">이용약관</button>
+        <button type="button" class="legal-tab" role="tab" id="ltab-privacy" aria-selected="false" aria-controls="lpanel-privacy" data-legal-tab="privacy" tabindex="-1">개인정보처리방침</button>
+        <button type="button" class="legal-tab" role="tab" id="ltab-disclaimer" aria-selected="false" aria-controls="lpanel-disclaimer" data-legal-tab="disclaimer" tabindex="-1">면책 고지</button>
+      </div>
+
+      <section class="legal-panel" id="lpanel-terms" role="tabpanel" aria-labelledby="ltab-terms" data-legal-panel="terms">
+        <h4>제1조 (목적 · 운영 주체)</h4>
+        <p>본 약관은 <b>VEIL PARTNERS</b>(이하 “운영팀”)가 운영하는 모두판(MODUPAN, https://modupan.com)의 이용 조건을 정합니다. 모두판은 재테크·부업·꿀템 관련 공개 채널과 공식 사이트 정보를 정리해 제공하는 정보 제공 디렉터리입니다.</p>
+        <h4>제2조 (서비스의 성격)</h4>
+        <p>모두판은 정보를 정리해 보여 주는 곳이며, 수록된 채널·사이트가 제공하는 상품·서비스의 거래 당사자가 아닙니다. 수록 정보는 ‘최종 확인일’ 기준으로 확인한 내용이며 이후 변경될 수 있습니다.</p>
+        <h4>제3조 (등록 · 검수 원칙)</h4>
+        <p>불법 도박·성인·레플리카·무단 토렌트·종목 리딩방(유사투자자문)·사기 이력 채널은 어떤 조건으로도 등록하지 않습니다. 입점 신청은 합법성·실체·접근성·표기·환불 기준을 검수한 뒤 게재 여부를 정하며, 허위·불법 채널의 등록은 거부합니다.</p>
+        <h4>제4조 (광고 · 제휴 표기)</h4>
+        <p>‘공식/자사’는 운영팀이 직접 운영하는 보유 채널(광고 아님), ‘공식·자연’은 광고·제휴와 무관한 외부 공식 사이트·채널, ‘광고’는 유료 배너·상단 고정·독점 슬롯입니다. 광고 영역은 자연 순위 영역과 분리해 표시합니다.</p>
+        <h4>제5조 (게재 중단 · 수정)</h4>
+        <p>링크 깨짐, 정보 변질, 불법·사기 의심 제보가 접수되면 검수 후 게재를 수정하거나 중단할 수 있습니다.</p>
+        <h4>제6조 (문의)</h4>
+        <p>운영 주체 VEIL PARTNERS (모두판 MODUPAN 운영팀) · 공식 이메일 briankim88888@gmail.com · 공식 텔레그램 @BX7749. 본 약관은 2027-01-02부터 적용합니다.</p>
+      </section>
+
+      <section class="legal-panel" id="lpanel-privacy" role="tabpanel" aria-labelledby="ltab-privacy" data-legal-panel="privacy" hidden>
+        <h4>1. 수집하는 개인정보</h4>
+        <p>모두판은 자체 회원가입이 없으며, 문의·제보 폼에 입력한 내용을 서버에 저장하지 않습니다. 문의·제보는 이용자가 이메일 또는 텔레그램으로 직접 보내는 방식으로만 접수됩니다.</p>
+        <h4>2. 이메일 · 텔레그램으로 직접 문의한 경우</h4>
+        <p>이용자가 보낸 회신 연락처와 문의·제보 내용만 수신하며, 문의 응대·입점 검토·제보 검수 목적으로만 이용합니다.</p>
+        <h4>3. 브라우저 저장소(localStorage) 사용 범위</h4>
+        <p>테마 설정, 검색·필터 상태, 익명 클릭 카운터, 1줄 투표 선택 등이 이용자 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 브라우저 데이터 삭제로 언제든 지울 수 있습니다.</p>
+        <h4>4. 쿠키 · 접속 통계</h4>
+        <p>모두판은 자체 쿠키와 회원 데이터베이스를 두지 않습니다. 사이트는 Cloudflare를 통해 제공되며, 접속 통계는 Cloudflare의 집계 기능을 통해 개인을 식별하지 않는 형태로 처리될 수 있습니다.</p>
+        <h4>5. 제3자 제공 · 처리 위탁</h4>
+        <p>문의·제보 내용을 제3자에게 제공하거나 처리를 위탁하지 않습니다. 다만 법령에 따라 수사기관 등이 적법하게 요구하는 경우는 예외로 합니다.</p>
+        <h4>6. 보관 기간 · 삭제 요청</h4>
+        <p>문의·제보 내용은 응대·검수 완료 후 지체 없이 파기합니다. 본인이 보낸 내용의 열람·삭제를 원하시면 <b>briankim88888@gmail.com</b>으로 요청해 주세요. 확인 후 지체 없이 처리합니다.</p>
+        <h4>7. 문의처</h4>
+        <p>VEIL PARTNERS (모두판 MODUPAN 운영팀) · briankim88888@gmail.com · 텔레그램 @BX7749</p>
+      </section>
+
+      <section class="legal-panel" id="lpanel-disclaimer" role="tabpanel" aria-labelledby="ltab-disclaimer" data-legal-panel="disclaimer" hidden>
+        <h4>외부 사이트 · 거래 · 투자 책임</h4>
+        <p>모두판은 외부 채널·사이트로 연결되는 링크 정보를 제공할 뿐이며, 외부 사이트의 거래·투자·콘텐츠·서비스에 대한 책임은 해당 제공자와 이용자에게 있습니다. 외부 링크는 새 창에서 열리고 해당 사이트의 이용약관·개인정보처리방침이 적용됩니다.</p>
+        <h4>수익 · 투자 결과 비보장</h4>
+        <p>모두판은 어떤 채널·상품의 수익이나 원금을 보장하지 않으며, 특정 종목·상품의 매매·가입을 권유하지 않습니다. 투자 판단과 결과는 이용자 본인에게 있습니다.</p>
+        <h4>사기 예방 정보의 한계</h4>
+        <p>사기 예방 패턴과 제보 검수 안내는 참고용 정보이며 법률 자문이 아닙니다. 개별 분쟁·피해는 수사기관이나 법률 전문가의 도움을 받으시기 바랍니다.</p>
+        <h4>최종 확인일 · 정보 변경</h4>
+        <p>‘최종 확인일’은 링크·정보를 마지막으로 점검한 날짜이며, 이후 외부 사이트의 변경·삭제·정책 변경은 반영되지 않을 수 있습니다. 링크 깨짐·정보 변질·사기 의심 사례는 ‘변질·오류 신고’ 또는 ‘사기 제보 접수’로 알려 주시면 검수 후 수정·게시 중단 또는 익명 패턴 사례로 반영합니다.</p>
+      </section>
+      <p class="modal-note legal-meta">※ 본 문서는 2027-01-02 기준이며, 변경 시 이 페이지에 게시합니다. 문의: briankim88888@gmail.com · 텔레그램 @BX7749</p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-close-modal>닫기</button>
     </div>
   </div>
 </div>
@@ -1689,6 +1936,24 @@
   }).join('');
   var tabEls = Array.prototype.slice.call(tabsEl.querySelectorAll('.tab'));
 
+  /* ───────── v4.2 탭 바: 데스크톱은 2줄 래핑, 모바일은 좌우 스크롤 + 페이드 + ‘더 보기’ 힌트 ───────── */
+  var tabsbarEl = document.getElementById('tabsbar');
+  var tabsMore = document.getElementById('tabsMore');
+  function updateTabsScroll(){
+    if (!tabsbarEl || !tabsEl) return;
+    var max = tabsEl.scrollWidth - tabsEl.clientWidth;
+    var canLeft = max > 2 && tabsEl.scrollLeft > 2;
+    var canRight = max > 2 && tabsEl.scrollLeft < max - 2;
+    tabsbarEl.classList.toggle('can-left', canLeft);
+    tabsbarEl.classList.toggle('can-right', canRight);
+    if (tabsMore) tabsMore.hidden = !canRight;
+  }
+  tabsEl.addEventListener('scroll', updateTabsScroll, {passive:true});
+  window.addEventListener('resize', updateTabsScroll);
+  if (tabsMore) tabsMore.addEventListener('click', function(){
+    tabsEl.scrollBy({left: Math.max(200, Math.round(tabsEl.clientWidth * 0.7)), behavior:'smooth'});
+  });
+
   /* ───────── Elements ───────── */
   var input = document.getElementById('searchInput');
   var searchBox = document.getElementById('searchBox');
@@ -1705,6 +1970,7 @@
   var modalCtxText = document.getElementById('modalCtxText');
   var reportModal = document.getElementById('reportModal');
   var checkModal = document.getElementById('checkModal');
+  var legalModal = document.getElementById('legalModal');
   var rankTitleWrap = document.getElementById('rankTitleWrap');
 
   var state = {cat:'all', q:''};
@@ -1844,6 +2110,9 @@
 
     /* live region */
     liveCount.textContent = titleText + ' · 보유 채널 ' + visOwnedCount + '개, 사이트 ' + visLinkCount + '개, 배너 ' + visBannerCount + '개';
+
+    /* v4.2 탭 스크롤 힌트 갱신 */
+    updateTabsScroll();
   }
 
   function resetAll(){
@@ -1897,7 +2166,7 @@
     lastFocus = null;
   }
 
-  [modal, reportModal, checkModal].forEach(function(ov){
+  [modal, reportModal, checkModal, legalModal].forEach(function(ov){
     ov.addEventListener('click', function(e){ if (e.target === ov) closeModal(); });
   });
 
@@ -1909,29 +2178,191 @@
       modalCtx.hidden = true;
       modalCtxText.textContent = '';
     }
+    hideFormOut(inqOut);
+    var mapped = slotKeyFor(slotText);
+    if (mapped) inqSlot.value = mapped;
     window.MODUPAN_TRACK('inquiry_click', {slot: slotText || ''});
     openModalEl(modal, trigger);
   }
 
-  /* ───────── 변질·오류 신고 ───────── */
-  var reportCtx = document.getElementById('reportCtx');
-  var reportCtxText = document.getElementById('reportCtxText');
-  var reportDetail = document.getElementById('reportDetail');
-  var reportDone = document.getElementById('reportDone');
-  var reportSubmit = document.getElementById('reportSubmit');
-  var repReasons = document.getElementById('repReasons');
+  /* ───────── v4.2 실입력 폼 공통 (서버 저장 없음 · 이메일/텔레그램 직접 전달) ───────── */
+  var CONTACT_EMAIL = 'briankim88888@gmail.com';
+  var CONTACT_TG = 'https://t.me/BX7749';
 
-  function resetReportForm(){
-    reportDetail.value = '';
-    reportDone.hidden = true;
-    reportDone.textContent = '';
-    reportSubmit.disabled = false;
-    reportSubmit.textContent = '신고 접수';
-    reportSubmit.style.opacity = '';
-    var radios = reportModal.querySelectorAll('input[name="repReason"]');
-    Array.prototype.forEach.call(radios, function(r, i){ r.checked = (i === 0); });
-    syncReasonUI();
+  function markField(el, bad){ if (el) el.classList.toggle('is-err', !!bad); }
+  function showFormErr(el, text){
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
   }
+  function hideFormOut(out){
+    out.errEl.hidden = true; out.errEl.textContent = '';
+    out.resultEl.hidden = true;
+    out.copyMsg.hidden = true; out.copyMsg.textContent = '';
+    out.preview.textContent = '';
+    out.mailto.setAttribute('href', 'mailto:' + CONTACT_EMAIL);
+  }
+  function buildMailtoHref(subject, body){
+    var base = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=';
+    var budget = 6000 - base.length;
+    var enc = encodeURIComponent(body);
+    if (enc.length > budget) {
+      var note = '\n…(이하 생략 — 전체 내용은 [내용 1탭 복사]로 보내 주세요)';
+      var lo = 0, hi = body.length;
+      while (lo < hi) {
+        var mid = Math.ceil((lo + hi) / 2);
+        if (encodeURIComponent(body.slice(0, mid)).length <= budget - encodeURIComponent(note).length) lo = mid; else hi = mid - 1;
+      }
+      enc = encodeURIComponent(body.slice(0, lo) + note);
+    }
+    return base + enc;
+  }
+  function stampNow(){
+    try { return new Date().toLocaleString('ko-KR'); } catch(e){ return new Date().toISOString(); }
+  }
+  function copyText(text){
+    return new Promise(function(resolve){
+      function fallback(){
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+          try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+          document.body.removeChild(ta);
+        } catch(e){ ok = false; }
+        resolve(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, fallback);
+      } else fallback();
+    });
+  }
+  function wireCopy(btn, msgEl, getText){
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var text = getText();
+      if (!text) return;
+      copyText(text).then(function(ok){
+        msgEl.textContent = ok
+          ? '✓ 내용이 복사되었습니다. 이메일 본문 또는 텔레그램 대화창에 붙여넣어 보내 주세요.'
+          : '복사가 차단된 환경입니다. 아래 미리보기 내용을 길게 눌러 직접 복사해 주세요.';
+        msgEl.hidden = false;
+        var original = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', original);
+        btn.textContent = ok ? '복사됨 ✓' : '복사 실패';
+        clearTimeout(btn._copyT);
+        btn._copyT = setTimeout(function(){ btn.textContent = original; }, 1800);
+        window.MODUPAN_TRACK('copy_click', {ok: ok});
+      });
+    });
+  }
+
+  /* ───────── 입점 · 배너 문의 폼 ───────── */
+  var inqForm = document.getElementById('inquiryForm');
+  var inqName = document.getElementById('inqName');
+  var inqUrl = document.getElementById('inqUrl');
+  var inqContact = document.getElementById('inqContact');
+  var inqSlot = document.getElementById('inqSlot');
+  var inqMsg = document.getElementById('inqMsg');
+  var inqConsent = document.getElementById('inqConsent');
+  var inqConsentWrap = document.getElementById('inqConsentWrap');
+  var inqErr = document.getElementById('inqErr');
+  var inqResult = document.getElementById('inqResult');
+  var inqMailto = document.getElementById('inqMailto');
+  var inqCopy = document.getElementById('inqCopy');
+  var inqCopyMsg = document.getElementById('inqCopyMsg');
+  var inqPreview = document.getElementById('inqPreview');
+  var inqOut = {errEl: inqErr, resultEl: inqResult, copyMsg: inqCopyMsg, preview: inqPreview, mailto: inqMailto};
+  var inqBody = '';
+
+  [inqName, inqUrl, inqContact, inqMsg].forEach(function(el){
+    el.addEventListener('input', function(){ el.classList.remove('is-err'); });
+  });
+  inqConsent.addEventListener('change', function(){ inqConsentWrap.classList.remove('is-err'); });
+
+  function inqSlotLabel(){
+    var opt = inqSlot.options[inqSlot.selectedIndex];
+    return opt ? opt.textContent.trim() : '';
+  }
+  function slotKeyFor(text){
+    var t = String(text || '');
+    if (t.indexOf('결합') !== -1) return 'bundle';
+    if (t.indexOf('카테고리') !== -1) return 'category';
+    if (t.indexOf('풀배너') !== -1 || t.indexOf('와이드') !== -1 || t.indexOf('히어로') !== -1 || t.indexOf('배너') !== -1) return 'hero';
+    return '';
+  }
+  function validateInquiry(){
+    var errs = [];
+    var name = inqName.value.trim();
+    var url = inqUrl.value.trim();
+    var contact = inqContact.value.trim();
+    var msg = inqMsg.value.trim();
+    if (name.length < 2) { markField(inqName, true); errs.push('채널명(2글자 이상)'); } else markField(inqName, false);
+    var urlOk = /^(https?:\/\/[^\s.]+\.[^\s]+|t\.me\/[^\s]+|@[A-Za-z0-9_.]{2,}|[^\s.]+\.[^\s]{2,})$/i.test(url);
+    if (!urlOk) { markField(inqUrl, true); errs.push('채널 URL·주소'); } else markField(inqUrl, false);
+    var contactOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact) || /^@?[A-Za-z0-9_]{4,}$/.test(contact) || /^https?:\/\/t\.me\/[A-Za-z0-9_]+$/i.test(contact);
+    if (!contactOk) { markField(inqContact, true); errs.push('연락처(이메일 또는 텔레그램)'); } else markField(inqContact, false);
+    if (msg.length < 5) { markField(inqMsg, true); errs.push('문의 내용(5글자 이상)'); } else markField(inqMsg, false);
+    if (!inqConsent.checked) { inqConsentWrap.classList.add('is-err'); errs.push('개인정보 수집·이용 동의'); } else inqConsentWrap.classList.remove('is-err');
+    return errs;
+  }
+  inqForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var errs = validateInquiry();
+    if (errs.length) {
+      inqResult.hidden = true;
+      showFormErr(inqErr, '아래 항목을 확인해 주세요 — ' + errs.join(' · '));
+      var firstBad = inqForm.querySelector('.is-err');
+      if (firstBad) {
+        var focusable = firstBad.matches('input, select, textarea') ? firstBad : firstBad.querySelector('input, select, textarea');
+        if (focusable) focusable.focus();
+      }
+      window.MODUPAN_TRACK('inquiry_invalid', {fields: errs.length});
+      return;
+    }
+    var name = inqName.value.trim().replace(/\s+/g, ' ');
+    var url = inqUrl.value.trim();
+    var contact = inqContact.value.trim();
+    var msg = inqMsg.value.trim();
+    var ctx = modalCtx.hidden ? '' : modalCtxText.textContent.trim();
+    var lines = [
+      '[모두판(MODUPAN) 입점 · 배너 문의]',
+      '· 채널명: ' + name,
+      '· 채널 URL·주소: ' + url,
+      '· 연락처: ' + contact,
+      '· 희망 슬롯: ' + inqSlotLabel()
+    ];
+    if (ctx) lines.push('· 선택한 항목: ' + ctx);
+    lines.push('', '· 문의 내용:', msg, '', '· 작성 시각: ' + stampNow(), '— 모두판(modupan.com) 입점 문의 폼에서 작성');
+    inqBody = lines.join('\n');
+    var subject = '[모두판 입점 문의] ' + name + ' — ' + inqSlotLabel();
+    inqMailto.setAttribute('href', buildMailtoHref(subject, inqBody));
+    inqPreview.textContent = inqBody;
+    inqErr.hidden = true;
+    inqCopyMsg.hidden = true;
+    inqResult.hidden = false;
+    window.MODUPAN_TRACK('inquiry_submit', {slot: inqSlot.value});
+    try { inqResult.scrollIntoView({block:'start'}); } catch(err){}
+  });
+  wireCopy(inqCopy, inqCopyMsg, function(){ return inqBody; });
+
+  /* ───────── 변질·오류 · 사기 제보 폼 ───────── */
+  var reportForm = document.getElementById('reportForm');
+  var repReasons = document.getElementById('repReasons');
+  var repTarget = document.getElementById('repTarget');
+  var repDetail = document.getElementById('repDetail');
+  var repEvidence = document.getElementById('repEvidence');
+  var repErr = document.getElementById('repErr');
+  var repResult = document.getElementById('repResult');
+  var repMailto = document.getElementById('repMailto');
+  var repCopy = document.getElementById('repCopy');
+  var repCopyMsg = document.getElementById('repCopyMsg');
+  var repPreview = document.getElementById('repPreview');
+  var repOut = {errEl: repErr, resultEl: repResult, copyMsg: repCopyMsg, preview: repPreview, mailto: repMailto};
+  var repBody = '';
+
   function syncReasonUI(){
     var labels = repReasons.querySelectorAll('.rep-radio');
     Array.prototype.forEach.call(labels, function(l){
@@ -1940,38 +2371,106 @@
     });
   }
   repReasons.addEventListener('change', syncReasonUI);
+  [repTarget, repDetail, repEvidence].forEach(function(el){
+    el.addEventListener('input', function(){ el.classList.remove('is-err'); });
+  });
 
   function openReport(target, trigger){
-    reportCtxText.textContent = target || '사이트 전체';
-    reportCtx.hidden = !target;
-    resetReportForm();
-    /* '사기 제보 접수' 버튼으로 열면 사유를 '사기 의심·피해 제보'로 미리 선택 */
-    if (target && target.indexOf('사기') !== -1) {
-      var fraudRadio = reportModal.querySelector('input[name="repReason"][value="사기 의심·피해 제보"]');
-      if (fraudRadio) { fraudRadio.checked = true; syncReasonUI(); }
-    }
-    window.MODUPAN_TRACK('report_open', {target: target || ''});
+    var t = target || '';
+    hideFormOut(repOut);
+    repTarget.value = ''; repDetail.value = ''; repEvidence.value = '';
+    repTarget.classList.remove('is-err'); repDetail.classList.remove('is-err');
+    var isCta = (t.indexOf('사기') !== -1) || (t === '푸터 · 사이트 전체') || !t;
+    if (!isCta) repTarget.value = t;
+    var radios = reportForm.querySelectorAll('input[name="repReason"]');
+    var want = t.indexOf('사기') !== -1 ? '사기 의심·피해 제보' : (isCta ? '링크 깨짐·접속 불가' : '정보 변질·오류');
+    Array.prototype.forEach.call(radios, function(r){ r.checked = (r.value === want); });
+    syncReasonUI();
+    window.MODUPAN_TRACK('report_open', {target: t});
     openModalEl(reportModal, trigger);
   }
-
-  reportSubmit.addEventListener('click', function(){
-    var checked = reportModal.querySelector('input[name="repReason"]:checked');
+  function validateReport(){
+    var errs = [];
+    var checked = reportForm.querySelector('input[name="repReason"]:checked');
+    if (!checked) errs.push('제보 유형');
+    if (repTarget.value.trim().length < 2) { markField(repTarget, true); errs.push('대상 URL·채널명'); } else markField(repTarget, false);
+    if (repDetail.value.trim().length < 5) { markField(repDetail, true); errs.push('사기 패턴·오류 내용(5글자 이상)'); } else markField(repDetail, false);
+    return errs;
+  }
+  reportForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var errs = validateReport();
+    if (errs.length) {
+      repResult.hidden = true;
+      showFormErr(repErr, '아래 항목을 확인해 주세요 — ' + errs.join(' · '));
+      var firstBad = reportForm.querySelector('.is-err');
+      if (firstBad) firstBad.focus();
+      window.MODUPAN_TRACK('report_invalid', {fields: errs.length});
+      return;
+    }
+    var checked = reportForm.querySelector('input[name="repReason"]:checked');
     var reason = checked ? checked.value : '기타';
-    var detail = reportDetail.value.trim().slice(0, 300);
-    var entry = { at: new Date().toISOString(), target: reportCtxText.textContent, reason: reason, detail: detail };
-    try {
-      var arr = JSON.parse(localStorage.getItem('modupan-reports-v1') || '[]');
-      if (!Array.isArray(arr)) arr = [];
-      arr.push(entry);
-      if (arr.length > 20) arr = arr.slice(-20);
-      localStorage.setItem('modupan-reports-v1', JSON.stringify(arr));
-    } catch(e){}
-    window.MODUPAN_TRACK('report_submit', {target: entry.target, reason: entry.reason});
-    reportDone.textContent = '신고가 접수되었습니다 — 이 브라우저에만 임시 저장됐고 서버 전송은 없습니다. 정식 오픈 후 운영 창구에서 확인하며, 사기 제보는 관리자 검수 후 익명 패턴 사례만 게시됩니다.';
-    reportDone.hidden = false;
-    reportSubmit.textContent = '접수 완료';
-    reportSubmit.disabled = true;
-    reportSubmit.style.opacity = '.6';
+    var target = repTarget.value.trim();
+    var detail = repDetail.value.trim();
+    var evidence = repEvidence.value.trim();
+    repBody = [
+      '[모두판(MODUPAN) 변질·오류 · 사기 제보]',
+      '· 제보 유형: ' + reason,
+      '· 대상 URL·채널명: ' + target,
+      '',
+      '· 사기 패턴·오류 내용:',
+      detail,
+      '',
+      '· 증거 요약: ' + (evidence || '별도 증거 없음'),
+      '',
+      '· 작성 시각: ' + stampNow(),
+      '— 모두판(modupan.com) 제보 폼에서 작성. 오픈형 게시판이 아니며, 관리자 검수 후 익명 패턴 사례만 게시됩니다.'
+    ].join('\n');
+    var subject = '[모두판 제보] ' + reason + ' — ' + target;
+    repMailto.setAttribute('href', buildMailtoHref(subject, repBody));
+    repPreview.textContent = repBody;
+    repErr.hidden = true;
+    repCopyMsg.hidden = true;
+    repResult.hidden = false;
+    window.MODUPAN_TRACK('report_submit', {reason: reason});
+    try { repResult.scrollIntoView({block:'start'}); } catch(err){}
+  });
+  wireCopy(repCopy, repCopyMsg, function(){ return repBody; });
+
+  /* ───────── 이용약관 · 개인정보처리방침 · 면책 고지 모달 ───────── */
+  var legalModal = document.getElementById('legalModal');
+  var legalTabs = Array.prototype.slice.call(legalModal.querySelectorAll('[data-legal-tab]'));
+  var legalPanels = Array.prototype.slice.call(legalModal.querySelectorAll('[data-legal-panel]'));
+  function setLegalTab(key){
+    var ok = legalPanels.some(function(p){ return p.getAttribute('data-legal-panel') === key; });
+    if (!ok) key = 'terms';
+    legalTabs.forEach(function(t){
+      var on = t.getAttribute('data-legal-tab') === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    legalPanels.forEach(function(p){ p.hidden = p.getAttribute('data-legal-panel') !== key; });
+    var body = legalModal.querySelector('.modal-body');
+    if (body) body.scrollTop = 0;
+  }
+  function openLegal(key, trigger){
+    setLegalTab(key || 'terms');
+    window.MODUPAN_TRACK('legal_open', {doc: key || 'terms'});
+    openModalEl(legalModal, trigger);
+  }
+  legalModal.addEventListener('click', function(e){
+    var t = e.target.closest('[data-legal-tab]');
+    if (t) { setLegalTab(t.getAttribute('data-legal-tab')); }
+  });
+  legalModal.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var cur = legalTabs.indexOf(document.activeElement);
+    if (cur === -1) return;
+    e.preventDefault();
+    var next = legalTabs[(cur + (e.key === 'ArrowRight' ? 1 : legalTabs.length - 1)) % legalTabs.length];
+    next.focus();
+    setLegalTab(next.getAttribute('data-legal-tab'));
   });
 
   /* ───────── 전역 클릭 위임 ───────── */
@@ -1981,6 +2480,9 @@
 
     var chk = e.target.closest('[data-open-check]');
     if (chk) { e.preventDefault(); window.MODUPAN_TRACK('checklist_open', {}); openModalEl(checkModal, chk); return; }
+
+    var lg = e.target.closest('[data-open-legal]');
+    if (lg) { e.preventDefault(); openLegal(lg.getAttribute('data-open-legal'), lg); return; }
 
     var rep = e.target.closest('[data-report]');
     if (rep) { e.preventDefault(); openReport(rep.getAttribute('data-report') || '', rep); return; }
@@ -2026,7 +2528,7 @@
       else if (document.activeElement === input && input.value) { input.value = ''; state.q = ''; render(); }
     }
     if (e.key === 'Tab' && openEl) {
-      var f = openEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var f = Array.prototype.filter.call(openEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'), function(el){ return !el.disabled && el.getClientRects().length > 0; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -2047,11 +2549,17 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', d ? '#07090C' : '#F6F8FB');
   }
+  var themeTimer = null;
   themeToggle.addEventListener('click', function(){
     var next = isDarkTheme() ? 'light' : 'dark';
+    /* v4.2: 전환 중에만 모든 요소의 색상 transition 타이밍을 통일 (다크/라이트 깜빡임 방지) */
+    rootEl.classList.add('theme-switching');
     if (next === 'dark') rootEl.setAttribute('data-theme', 'dark');
     else rootEl.removeAttribute('data-theme');
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(function(){ rootEl.classList.remove('theme-switching'); }, 340);
     try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+    window.MODUPAN_TRACK('theme_toggle', {theme: next});
     syncThemeUI();
   });
   syncThemeUI();
